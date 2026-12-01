@@ -107,8 +107,8 @@ export function posePopo(P, o) {
   P.tailPiv.rotation.y = o.tail ?? 0; P.tailPiv.scale.setScalar(1 + (o.tailPuff ?? 0) * 0.18);
   const ex = o.expr ?? 'open';
   P.eyes.forEach((e, i) => {
-    e.bead.visible = ex === 'open' || ex === 'grumpy' || ex === 'blink';
-    e.bead.scale.set(1, ex === 'blink' ? 0.12 : ex === 'grumpy' ? 0.55 : 1, 1);
+    e.bead.visible = ex === 'open' || ex === 'grumpy' || ex === 'blink' || ex === 'pout';
+    e.bead.scale.set(1, ex === 'blink' ? 0.12 : ex === 'grumpy' ? 0.55 : ex === 'pout' ? 0.7 : 1, 1);
     e.bead.position.set((o.look?.[0] ?? 0) * 0.02, (o.look?.[1] ?? 0) * 0.02 + (ex === 'grumpy' ? -0.02 : 0), 0);
     e.arc.visible = ex === 'happy'; e.brow.visible = ex === 'grumpy';
   });

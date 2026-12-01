@@ -347,3 +347,24 @@ export function cover(v) {
     big('내 이름이었어!', 560, 100, '#d9572b');
   }
 }
+
+// gentle cover: medium shot, sulky (no eyebrows), the line in a speech bubble, no white wash
+export function coverSoft() {
+  frame(14.8); og.clearRect(0, 0, W, H);
+  FLAPS.forEach(f => f.hinge.visible = false); holeMesh.visible = false; SHREDS.forEach(s => s.m.visible = false);
+  posePopo(P, { x: 0, y: PAGE_Y + 0.05, z: 0.85, s: 0.62, expr: 'pout', look: [0, -0.5], armL: 0.55, armR: 0.55, armFwdL: 0.8, armFwdR: 0.8, sticker: 1, tailPuff: 0.2, lean: 0.06, earL: -0.12, earR: -0.12 });
+  shadow.visible = true; shadow.position.set(0, PAGE_Y + 0.085, 0.85); shadow.scale.setScalar(0.75); shadow.material.uniforms.uA.value = 0.5;
+  camera.position.set(0.4, 2.6, 10.2); camera.lookAt(0, 1.75, 0.4); camera.fov = 30; camera.updateProjectionMatrix();
+  LIGHT.cam.copy(camera.position);
+  renderer.render(scene, camera);
+  // badge
+  og.font = `800 44px ${FONT}`; const bt = 'EP.1 · 억울한 이름 협회'; const bw = og.measureText(bt).width + 70;
+  og.fillStyle = '#f2a23c'; rr(og, W / 2 - bw / 2, 300, bw, 78, 39); og.fill(); og.fillStyle = '#fff'; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText(bt, W / 2, 341);
+  // speech bubble with the line
+  const w = 860, h = 270, x = W / 2 - w / 2, y = 430;
+  og.fillStyle = 'rgba(90,60,30,.14)'; rr(og, x + 6, y + 12, w, h, 120); og.fill();
+  og.fillStyle = '#fffaea'; rr(og, x, y, w, h, 120); og.fill(); og.lineWidth = 4; og.strokeStyle = 'rgba(214,190,150,.9)'; og.stroke();
+  og.beginPath(); og.moveTo(W / 2 - 34, y + h - 2); og.lineTo(W / 2 + 6, y + h + 52); og.lineTo(W / 2 + 40, y + h - 2); og.closePath(); og.fillStyle = '#fffaea'; og.fill();
+  og.save(); og.translate(x + 140, y - 4); og.rotate(-0.06); og.fillStyle = '#f2a23c'; rr(og, -95, -36, 190, 72, 36); og.fill(); og.fillStyle = '#fff'; og.font = `800 42px ${FONT}`; og.fillText('포포', 0, 3); og.restore();
+  og.font = `800 76px ${FONT}`; og.fillStyle = '#6b4c2f'; og.fillText("'판다'는 원래", W / 2, y + 100); og.fillStyle = '#d9572b'; og.fillText('내 이름이었어…', W / 2, y + 190);
+}
