@@ -70,11 +70,11 @@ export function makePopo() {
   const tagCv = document.createElement('canvas'); tagCv.width = 512; tagCv.height = 256;
   const tagTex = new THREE.CanvasTexture(tagCv); tagTex.colorSpace = THREE.SRGBColorSpace; tagTex.anisotropy = 4;
   const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.36), new THREE.MeshStandardMaterial({ map: tagTex, roughness: 0.85, transparent: true }));
-  const tp = eggPoint(0, -0.42, 1, 0.13); tag.position.copy(tp); tag.rotation.x = -0.32; torso.add(tag);
+  const tp = eggPoint(0, -0.42, 1, 0.16); tag.position.copy(tp); tag.rotation.x = -0.32; torso.add(tag);
   // a sticker ("레서") that can fly in and stick onto the tag
   const stCv = document.createElement('canvas'); stCv.width = 256; stCv.height = 160;
   const stTex = new THREE.CanvasTexture(stCv); stTex.colorSpace = THREE.SRGBColorSpace;
-  const sticker = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.21), new THREE.MeshStandardMaterial({ map: stTex, roughness: 0.6, transparent: true }));
+  const sticker = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.185), new THREE.MeshStandardMaterial({ map: stTex, roughness: 0.6, transparent: true }));
   torso.add(sticker);
   const P = { root, body, torso, head, ears, eyes, nose, arms, tailPiv, tag, tagCv, tagTex, sticker, stCv, stTex, tagPos: tp };
   drawTag(P, false); drawSticker(P);
@@ -85,14 +85,14 @@ export function drawTag(P, lesser) {
   const g = P.tagCv.getContext('2d'); g.clearRect(0, 0, 512, 256);
   g.fillStyle = '#fffaf0'; round(g, 8, 8, 496, 240, 48); g.fill();
   g.lineWidth = 10; g.strokeStyle = '#7a3a1c'; g.stroke();
-  g.fillStyle = '#3a1d10'; g.font = '150px Jua'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('판다', lesser ? 330 : 256, 140);
+  g.fillStyle = '#3a1d10'; g.font = '800 140px NSR'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (lesser) { g.font = '800 118px NSR'; g.fillText('판다', 372, 140); } else g.fillText('판다', 256, 140);
   P.tagTex.needsUpdate = true;
 }
 function drawSticker(P) {
   const g = P.stCv.getContext('2d'); g.clearRect(0, 0, 256, 160);
   g.fillStyle = '#ffd84a'; round(g, 6, 6, 244, 148, 30); g.fill(); g.lineWidth = 8; g.strokeStyle = '#c98a00'; g.stroke();
-  g.fillStyle = '#3a1d10'; g.font = '104px Jua'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('레서', 128, 86);
+  g.fillStyle = '#3a1d10'; g.font = '800 92px NSR'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('레서', 128, 86);
   P.stTex.needsUpdate = true;
 }
 function round(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
@@ -116,8 +116,21 @@ export function posePopo(P, o) {
   const u = o.sticker ?? 0;
   P.sticker.visible = u > 0;
   if (u > 0) {
-    const end = P.tagPos.clone().add(new THREE.Vector3(-0.17, 0.0, 0.03)), start = end.clone().add(new THREE.Vector3(1.6, 1.4, 1.2));
+    const end = P.tagPos.clone().add(new THREE.Vector3(-0.205, 0.0, 0.03)), start = end.clone().add(new THREE.Vector3(1.6, 1.4, 1.2));
     P.sticker.position.lerpVectors(start, end, u); P.sticker.rotation.set(-0.32, 0, (1 - u) * 2.5 - 0.12);
     const sc = u >= 1 ? 1 : 1.25 - 0.25 * u; P.sticker.scale.setScalar(sc);
   }
+}
+
+// a giant panda (only for the "photo" printed in the encyclopedia)
+export function makeGiant() {
+  const root = new THREE.Group(); const torso = new THREE.Group(); torso.position.y = 1.42; root.add(torso);
+  const EYE = [eggPoint(-0.31, 0.2, 0.92), eggPoint(0.31, 0.2, 0.92)], NOSE = eggPoint(0, -0.02, 1);
+  torso.add(fur(eggGeo(), PAT.giant, { shells: 44, len: 0.08, dens: 110, holes: [EYE[0], EYE[1], NOSE], holeR: 0.14 }));
+  [-1, 1].forEach(k => { const eg = new THREE.SphereGeometry(0.26, 32, 24); eg.scale(1, 1, 0.6); const e = fur(eg, PAT.black, { shells: 22, len: 0.06, dens: 150 }); e.position.copy(eggPoint(0.6 * k, 0.78, 0.05)); torso.add(e); });
+  EYE.forEach(p => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 24, 16), new THREE.MeshStandardMaterial({ color: 0x1a1210, roughness: 0.05 })); b.position.copy(p).add(new THREE.Vector3(0, 0, 0.05)); torso.add(b); });
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.08, 24, 16), noseMat); nose.scale.set(1.3, 0.85, 0.8); nose.position.copy(NOSE).add(new THREE.Vector3(0, 0, 0.05)); torso.add(nose);
+  [-1, 1].forEach(k => { const ag = new THREE.CapsuleGeometry(0.2, 0.42, 8, 20); ag.translate(0, -0.25, 0); const a = fur(ag, PAT.black, { shells: 22, len: 0.06, dens: 150 }); a.position.copy(eggPoint(0.8 * k, -0.2, 0.45)); a.rotation.z = -0.9 * k; a.rotation.x = -0.9; torso.add(a);
+    const lg = new THREE.CapsuleGeometry(0.22, 0.25, 8, 20); lg.translate(0.38 * k, 0.32, 0.15); root.add(fur(lg, PAT.black, { shells: 20, len: 0.06, dens: 150 })); });
+  return root;
 }

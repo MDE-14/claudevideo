@@ -40,7 +40,7 @@ void main(){
   float r1, r2;
   float d1 = strand(vO, uDens, r1), d2 = strand(vO+3.7, uDens*1.4, r2);
   float len1 = .55+.45*r1, len2 = .35+.5*r2;
-  float a = max(step(uH, len1)*step(d1, .55*(1.-uH/len1)+.05), step(uH, len2)*step(d2, .5*(1.-uH/len2)+.05));
+  float a = max(step(uH, len1)*step(d1, .6*pow(max(1.-uH/len1,0.),.55)+.09), step(uH, len2)*step(d2, .55*pow(max(1.-uH/len2,0.),.55)+.09));
   float dh = min(min(length(vO-uHole0), length(vO-uHole1)), length(vO-uHole2));
   a *= step(uH, mix(.3, 1.05, smoothstep(uHoleR*.55, uHoleR, dh)));
   if (uH < .001) a = 1.;
@@ -95,11 +95,6 @@ void pattern(vec3 o, vec2 uv, out vec3 deep, out vec3 tip){
   }
   w *= 1.-bel;
   deep = mix(deep, WHITE_D, w); tip = mix(tip, WHITE_T, w);
-  // tear marks: dark rust from the eyes down to the muzzle corners
-  float tm = 1.;
-  for (int s=-1; s<=1; s+=2){ float k=float(s); tm = min(tm, segd(d.xy, vec2(.28*k,.22), vec2(.20*k,-.14))); }
-  float t = smoothstep(.06,.035,tm)*fr*(1.-w*.6);
-  deep = mix(deep, vec3(.30,.08,.04), t); tip = mix(tip, vec3(.55,.18,.08), t);
 }`;
 const P_EAR = `
 void pattern(vec3 o, vec2 uv, out vec3 deep, out vec3 tip){
@@ -121,4 +116,18 @@ void pattern(vec3 o, vec2 uv, out vec3 deep, out vec3 tip){
 }`;
 const P_DARK = `
 void pattern(vec3 o, vec2 uv, out vec3 deep, out vec3 tip){ deep = vec3(.12,.055,.04); tip = vec3(.30,.15,.09); }`;
-export const PAT = { head: P_HEAD, ear: P_EAR, tail: P_TAIL, dark: P_DARK };
+const P_GIANT = `
+void pattern(vec3 o, vec2 uv, out vec3 deep, out vec3 tip){
+  vec3 d = normalize(o);
+  deep = vec3(.80,.78,.73); tip = vec3(.99,.98,.95);
+  float k = 0.;
+  for (int s=-1; s<=1; s+=2){ float sx=float(s);
+    vec2 q = d.xy - vec2(.29*sx, .17); float c = cos(.6*sx), sn = sin(.6*sx); q = vec2(c*q.x - sn*q.y, sn*q.x + c*q.y);
+    k = max(k, smoothstep(1.05,.75, length(q/vec2(.16,.25)))*smoothstep(.05,.35,d.z)); }
+  k = max(k, smoothstep(-.38,-.55,d.y));
+  k = max(k, smoothstep(.18,.08, abs(d.y+.1))*smoothstep(.2,-.3,d.z)*0.);
+  deep = mix(deep, vec3(.05,.045,.045), k); tip = mix(tip, vec3(.17,.16,.16), k);
+}`;
+const P_BLACK = `
+void pattern(vec3 o, vec2 uv, out vec3 deep, out vec3 tip){ deep = vec3(.012,.011,.011); tip = vec3(.07,.065,.065); }`;
+export const PAT = { head: P_HEAD, ear: P_EAR, tail: P_TAIL, dark: P_DARK, giant: P_GIANT, black: P_BLACK };
