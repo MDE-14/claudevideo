@@ -329,3 +329,21 @@ export function profile(bgName) {
   LIGHT.cam.copy(camera.position);
   renderer.render(scene, camera); og.clearRect(0, 0, W, H);
 }
+
+// Reels cover: ?test=cover&v=hook|title  (1080x1920; text kept inside the 3:4 grid crop, y 240–1680)
+export function cover(v) {
+  const t = v === 'title' ? 7.0 : 14.8;
+  frame(t); og.clearRect(0, 0, W, H);
+  const pill = (x, y, txt, bg, fg, sz) => { og.font = `800 ${sz}px ${FONT}`; const w = og.measureText(txt).width + sz * 1.1, h = sz * 1.7; og.fillStyle = bg; rr(og, x - w / 2, y - h / 2, w, h, h / 2); og.fill(); og.fillStyle = fg; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText(txt, x, y + sz * 0.05); };
+  const big = (txt, y, sz, col) => { og.font = `800 ${sz}px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.lineJoin = 'round'; og.lineWidth = sz * 0.28; og.strokeStyle = '#fffaea'; og.strokeText(txt, W / 2, y); og.lineWidth = sz * 0.12; og.strokeStyle = 'rgba(107,76,47,.35)'; og.fillStyle = col; og.fillText(txt, W / 2, y); };
+  // soft top wash so text reads over fur
+  const gr = og.createLinearGradient(0, 0, 0, 820); gr.addColorStop(0, 'rgba(255,248,232,.9)'); gr.addColorStop(.55, 'rgba(255,248,232,.55)'); gr.addColorStop(1, 'rgba(255,248,232,0)'); og.fillStyle = gr; og.fillRect(0, 0, W, 820);
+  if (v === 'title') {
+    pill(W / 2, 320, 'EP.1 · 억울한 이름 협회', '#f2a23c', '#fff', 46);
+    big('원조 판다의', 450, 104, '#6b4c2f'); big('첫 인사 🐾'.replace(' 🐾',''), 575, 104, '#d9572b');
+  } else {
+    pill(W / 2, 320, 'EP.1 · 억울한 이름 협회', '#f2a23c', '#fff', 46);
+    big("'판다'는 원래", 440, 100, '#6b4c2f');
+    big('내 이름이었어!', 560, 100, '#d9572b');
+  }
+}
