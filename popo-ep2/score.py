@@ -140,7 +140,7 @@ for e in EV:
     elif ty == 'hop': add(fx, hop(), t, 0.45, -0.2)
 
 mix = music * 0.78 + fx
-mix = limit(mix, 0.95)
+mix = limit(mix * 1.7, 0.95) * 0.6   # tame the squeak and stamp peaks so loudnorm can reach -14 LUFS
 sf.write(os.path.join(PROJ, 'mix.wav'), mix, SR)
 open(os.path.join(PROJ, 'CREDITS-audio.txt'), 'w').write('\n'.join(S.credits(sorted({e[1] for e in ev}))))
 print('mix.wav', mix.shape, 'peak', float(np.abs(mix).max()))
