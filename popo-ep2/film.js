@@ -148,7 +148,7 @@ const toScreen = v => { const p = v.clone().project(camera); return [(p.x * 0.5 
 const CPS = 16;
 export const SUBS = [
   { t0: 0.15, t1: 2.0, text: '저 돼지 아니에요!', who: '기니피그', top: true },
-  { t0: 2.4, t1: 4.9, text: '회원 신청서 No.2…\n다음 분~!', who: '포포' },
+  { t0: 2.4, t1: 4.9, text: '억울한 사연 접수합니다~\n누가 그렇게 억울해?', who: '포포' },
   { t0: 7.3, t1: 9.0, text: '저는 돼지가 아니라…\n햄스터 친구예요!', who: '기니피그' },
   { t0: 12.1, t1: 14.0, text: '돼지도 기니도 아니면…\n저는 누구죠?', who: '기니피그' },
   { t0: 15.6, t1: 17.2, text: '오늘부터 넌 뀨뀨야!', who: '포포' },
@@ -221,7 +221,7 @@ const SHOTS = [
 
 function kyuState(t) {
   const o = { x: KP[0], y: KP[1], z: KP[2], s: 0.45, ry: 0.15, expr: 'open', tag: { mode: 'full' } };
-  if (t < 2.0) { o.cheek = ss(pr(t, 0.05, 0.3)) * (1 - ss(pr(t, 1.6, 1.95))); o.expr = t > 0.4 ? 'pout' : 'wide'; o.ry = 0; const b = Math.sin(t * 40) * (1 - pr(t, 0.05, 0.5)); o.sqx = 1 + 0.06 * Math.abs(b); o.sqy = 1 - 0.05 * Math.abs(b); o.ear = 0.3; }
+  if (t < 2.0) { o.cheek = 0.8 * ss(pr(t, 0.05, 0.3)) * (1 - ss(pr(t, 1.6, 1.95))); o.expr = 'wide'; o.look = [0, 1]; o.ry = 0; const b = Math.sin(t * 40) * (1 - pr(t, 0.05, 0.5)); o.sqx = 1 + 0.06 * Math.abs(b); o.sqy = 1 - 0.05 * Math.abs(b); o.ear = 0.3; }
   if (t >= 2.0 && t < 5.0) { o.ry = 0.35; o.look = [1, 0]; }
   if (t >= 5.0 && t < 9.0) { o.ry = -0.55; o.look = [-1, -0.5];
     if (t > 5.95 && t < 6.6) { o.cheek = 0.5; o.sqy = 1.04; }

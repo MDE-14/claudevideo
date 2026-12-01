@@ -55,6 +55,9 @@ export function makeKyu() {
   const eyes = EYE.map(p => {
     const g = new THREE.Group(); g.position.copy(p).add(new THREE.Vector3(0, 0, 0.04)); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), p.clone().normalize()); torso.add(g);
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.1, 32, 20), bead); g.add(b);
+    const hl = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const c1 = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 10), hl); c1.position.set(-0.032, 0.04, 0.085); b.add(c1);
+    const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 8), hl); c2.position.set(0.035, -0.03, 0.09); b.add(c2);
     const arc = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.024, 10, 24, Math.PI), bead); arc.position.y = -0.03; g.add(arc);
     return { g, b, arc };
   });
