@@ -316,3 +316,16 @@ export function model(v) {
   LIGHT.cam.copy(camera.position);
   renderer.render(scene, camera); og.clearRect(0, 0, W, H);
 }
+
+// Instagram profile picture: ?test=profile&bg=cream|mint|orange  (render at 1080x1080; the circle crop keeps the face)
+export function profile(bgName) {
+  book.visible = false; signPiv.visible = false; FLAPS.forEach(f => f.hinge.visible = false); holeMesh.visible = false; SHREDS.forEach(s => s.m.visible = false);
+  ground.visible = false; shadow.visible = false; P.root.visible = true;
+  const BGS = { cream: [0xfff1cf, 0xffe2a8], mint: [0xd9f2e4, 0xb9e3cc], orange: [0xffd29a, 0xf6b46a] };
+  const [a, b] = BGS[bgName] || BGS.cream; BG_TOP.set(a); BG_BOT.set(b);
+  drawTag(P, true);
+  posePopo(P, { x: 0, y: 0, z: 0, s: 1, expr: 'happy', armL: 0.25, armR: 2.45, armFwdR: 0.25, earR: 0.1, lean: -0.05, sticker: 1, tailPuff: 0.3 });
+  camera.position.set(0.15, 2.05, 6.4); camera.lookAt(0.05, 1.62, 0); camera.fov = 30; camera.aspect = W / H; camera.updateProjectionMatrix();
+  LIGHT.cam.copy(camera.position);
+  renderer.render(scene, camera); og.clearRect(0, 0, W, H);
+}
