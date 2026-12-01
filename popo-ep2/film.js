@@ -126,8 +126,8 @@ form.rotation.x = -Math.PI / 2; form.rotation.z = 0.12; form.position.set(0.0, P
 // ———————— characters ————————
 const P = makePopo(); scene.add(P.root); drawTag(P, true);
 const K = makeKyu(); scene.add(K.root);
-const crayon = new THREE.Group(); P.arms[1].add(crayon); crayon.position.set(0, -0.42, 0.05);
-{ const b = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.32, 16), new THREE.MeshStandardMaterial({ color: 0xe0612e, roughness: 0.6 })); crayon.add(b); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.08, 16), b.material); tip.position.y = -0.2; tip.rotation.x = Math.PI; crayon.add(tip); }
+const crayon = new THREE.Group(); P.arms[0].add(crayon); crayon.position.set(0, -0.42, 0.05);
+{ const b = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0xe0612e, roughness: 0.6 })); crayon.add(b); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.13, 16), b.material); tip.position.y = -0.31; tip.rotation.x = Math.PI; crayon.add(tip); }
 const mkShadow = () => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uA: { value: 0.45 } },
   vertexShader: 'varying vec2 vU; void main(){ vU = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
   fragmentShader: 'uniform float uA; varying vec2 vU; void main(){ float d = length(vU); gl_FragColor = vec4(.25,.13,.06, uA*exp(-d*d*3.)); }' })); m.rotation.x = -Math.PI / 2; scene.add(m); return m; };
@@ -204,7 +204,7 @@ function drawOverlay(t, kyuHead) {
     sfxText('뀨잇!', kyuHead[0] + 180, kyuHead[1] - 160, 0.05, 1.9, t, '#e0612e', 110, 0.12);
     sfxText('쾅!', W * 0.72, H * 0.6, 17.3, 17.9, t, '#d63a2a', 140, -0.1);
   }
-  if (t > 20.0) { const a = ss(pr(t, 20.0, 20.3)); og.save(); og.globalAlpha = a; og.fillStyle = '#f2a23c'; rr(og, 60, 70, 300, 110, 55); og.fill(); og.fillStyle = '#fff'; og.font = `800 54px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText('EP.2 뀨뀨', 210, 128); og.restore(); }
+  if (t > 20.0) { const a = ss(pr(t, 20.0, 20.3)); og.save(); og.globalAlpha = a; og.fillStyle = '#f2a23c'; rr(og, W - 360, 70, 300, 110, 55); og.fill(); og.fillStyle = '#fff'; og.font = `800 54px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText('EP.2 뀨뀨', W - 210, 128); og.restore(); }
 }
 
 // ———————— shots ————————
@@ -214,9 +214,9 @@ const SHOTS = [
   { t0: 2.0, t1: 5.0, cam: t => { const u = ss(pr(t, 2, 5)); return [L3([-0.3, 1.9, 7.4], [-0.3, 1.8, 6.9], u), [-0.22, 0.95, 0.45], 30]; } },
   { t0: 5.0, t1: 9.0, cam: t => [[-0.15, 2.5, 4.9], [-1.05, 0.45, 0.3], 36] },
   { t0: 9.0, t1: 14.0, cam: t => [[-0.64, 0.86, 3.6], [-0.72, 0.58, 0.85], 30] },
-  { t0: 14.0, t1: 17.0, cam: t => [[-0.75, 1.15, 4.4], [-0.45, 0.62, 0.85], 30] },
-  { t0: 17.0, t1: 20.0, cam: t => [[-0.05, 1.75, 7.0], [-0.05, 0.72, 0.4], 32] },
-  { t0: 20.0, t1: 23.1, cam: t => [[-0.05, 1.75, 7.3], [-0.05, 0.75, 0.3], 32] },
+  { t0: 14.0, t1: 17.0, cam: t => [[-0.38, 1.35, 5.6], [-0.33, 0.7, 0.85], 34] },
+  { t0: 17.0, t1: 20.0, cam: t => [[-0.3, 1.5, 6.1], [-0.22, 0.78, 0.5], 32] },
+  { t0: 20.0, t1: 23.1, cam: t => [[-0.3, 1.55, 6.4], [-0.22, 0.82, 0.45], 32] },
 ];
 
 function kyuState(t) {
@@ -247,7 +247,7 @@ function popoState(t) {
   crayon.visible = false;
   if (t < 5.0) { o.pitch = 0.12; o.look = [-0.5, -1]; o.armL = o.armR = 0.7; o.armFwdL = o.armFwdR = 0.9; if (t > 3.6) { o.pitch = 0; o.look = [-1, 0]; o.armR = 0.7 + 1.4 * ss(pr(t, 3.6, 3.9)); o.armFwdR = 0.4; o.expr = 'happy'; } }
   if (t >= 5.0 && t < 14.0) { o.ry = -0.5; o.look = [-1, 0]; if (t > 12.3) { o.expr = 'pout'; } }
-  if (t >= 14.0 && t < 17.0) { const u = ss(pr(t, 14.0, 14.5)); o.x = lerp(PP[0], 0.42, u); o.z = lerp(PP[2], 1.15, u); o.ry = -0.95 * u; crayon.visible = true; o.armR = lerp(0.15, 1.25, u) + 0.12 * Math.sin(t * 30) * (t > 14.6 && t < 15.6 ? 1 : 0); o.armFwdR = 0.9 * u; o.expr = t > 15.6 ? 'happy' : 'open'; o.look = [-1, 0.5]; }
+  if (t >= 14.0 && t < 17.0) { const u = ss(pr(t, 14.0, 14.5)); o.x = lerp(PP[0], 0.3, u); o.z = lerp(PP[2], 0.95, u); o.ry = -1.15 * u; crayon.visible = true; o.armL = lerp(0.15, 0.55, u) + 0.12 * Math.sin(t * 30) * (t > 14.6 && t < 15.6 ? 1 : 0); o.armFwdL = 1.55 * u; o.expr = t > 15.6 ? 'happy' : 'open'; o.look = [-1, 0.5]; }
   if (t >= 17.0) { const u = ss(pr(t, 17.0, 17.15)); o.x = PP[0]; o.ry = -0.1; o.expr = 'happy'; o.armR = t < 17.35 ? lerp(2.2, 0.9, pr(t, 17.0, 17.3)) : 0.6; o.armFwdR = t < 17.5 ? 1.2 : 0.3; if (t > 17.5) { o.armL = o.armR = 2.0 + 0.2 * Math.sin(t * 8); o.armFwdR = 0; } }
   if (t >= 20.2) { const w = Math.sin((t - 20.2) / (BEAT / 2) * Math.PI); o.armR = 2.3 + 0.35 * w; o.armL = 2.3 - 0.35 * w; o.ry = -0.1; }
   return o;

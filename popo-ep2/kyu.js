@@ -115,9 +115,9 @@ export function poseKyu(K, o) {
   // the tag is half-width once "피그" is gone: shift the plane so "기니" stays where it was
   K.tag.visible = tg.mode !== 'none';
   K.tag.scale.set(tg.mode === 'gi' ? 0.5 : 1, 1, 1); K.tag.position.copy(K.tagPos).add(new THREE.Vector3(tg.mode === 'gi' ? -0.2 : 0, 0, 0));
-  const fly = (m, u, from, dir, spin) => { m.visible = u > 0 && u < 1; if (!m.visible) return; const p = K.tagPos.clone().add(from); p.addScaledVector(dir, u); p.y += Math.sin(Math.PI * u) * 0.6; m.position.copy(p); m.rotation.set(-0.3 + u * spin, u * spin * 0.6, u * spin); };
-  fly(K.torn.pig, o.tornPig ?? 0, new THREE.Vector3(0.2, 0, 0.03), new THREE.Vector3(1.6, -0.6, 0.8), 6);
-  fly(K.torn.gi, o.tornGi ?? 0, new THREE.Vector3(-0.2, 0, 0.03), new THREE.Vector3(-1.6, -0.6, 0.8), -6);
+  const fly = (m, u, from, dir, spin) => { m.visible = u > 0 && u < 1; if (!m.visible) return; const p = K.tagPos.clone().add(from); p.addScaledVector(dir, u); p.y += Math.sin(Math.PI * u) * 0.6; m.position.copy(p); m.rotation.set(-0.3, u * spin * 0.4, u * spin); };
+  fly(K.torn.pig, o.tornPig ?? 0, new THREE.Vector3(0.2, 0, 0.03), new THREE.Vector3(0.75, 0.25, 0.5), 1.2);
+  fly(K.torn.gi, o.tornGi ?? 0, new THREE.Vector3(-0.2, 0, 0.03), new THREE.Vector3(-0.75, 0.25, 0.5), -1.2);
   K.badge.visible = (o.badge ?? 0) > 0; K.badge.scale.setScalar(Math.max(0.001, o.badge ?? 0));
 }
 
