@@ -289,10 +289,10 @@ export function model(v) {
 export function cover() {
   frame(4.5); og.clearRect(0, 0, W, H);
   crayon.visible = false; form.visible = true; signPiv.visible = false;
-  poseKyu(K, { x: KP[0] + 0.3, y: KP[1], z: KP[2] + 0.15, s: 0.45, ry: 0.15, expr: 'wide', look: [0, 0.6], cheek: 0.5, ear: 0.2, tag: { mode: 'full' }, pawFwd: 0.6, pawL: 0.3, pawR: 0.3 });
+  poseKyu(K, { x: KP[0] + 0.38, y: KP[1], z: KP[2] + 0.75, s: 0.58, ry: 0.12, expr: 'wide', look: [0, 0.6], cheek: 0.5, ear: 0.2, tag: { mode: 'full' }, pawFwd: 0.6, pawL: 0.3, pawR: 0.3 });
   posePopo(P, { x: 0.8, y: PP[1], z: -0.2, s: 0.62, ry: -0.4, expr: 'pout', look: [-1, 0], armL: 0.3, armR: 0.3, sticker: 1, tailPuff: 0.1 });
-  [[shK, -0.42, 1.0, 0.5], [shP, 0.8, -0.2, 0.72]].forEach(([m, x, z, r]) => { m.position.set(x, PAGE_Y + 0.085, z); m.scale.setScalar(r); m.material.uniforms.uA.value = 0.5; });
-  camera.position.set(-0.05, 2.5, 9.4); camera.lookAt(-0.05, 1.75, 0.4); camera.fov = 30; camera.updateProjectionMatrix();
+  [[shK, -0.34, 1.6, 0.65], [shP, 0.8, -0.2, 0.72]].forEach(([m, x, z, r]) => { m.position.set(x, PAGE_Y + 0.085, z); m.scale.setScalar(r); m.material.uniforms.uA.value = 0.5; });
+  camera.position.set(-0.05, 2.5, 9.4); camera.lookAt(-0.05, 1.64, 0.4); camera.fov = 30; camera.updateProjectionMatrix();
   LIGHT.cam.copy(camera.position);
   renderer.render(scene, camera);
   og.font = `800 44px ${FONT}`; const bt = 'EP.2 · 억울한 이름 협회'; const bw = og.measureText(bt).width + 70;
