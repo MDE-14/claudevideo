@@ -284,3 +284,23 @@ export function model(v) {
   camera.position.set(0.2, 1.4, 6.5); camera.lookAt(0, 0.6, 0); camera.fov = 30; camera.updateProjectionMatrix(); LIGHT.cam.copy(camera.position);
   renderer.render(scene, camera); og.clearRect(0, 0, W, H);
 }
+
+// EP.2 cover (same frame as the EP.1 gentle cover): ?test=cover
+export function cover() {
+  frame(4.5); og.clearRect(0, 0, W, H);
+  crayon.visible = false; form.visible = true; signPiv.visible = false;
+  poseKyu(K, { x: KP[0] + 0.3, y: KP[1], z: KP[2] + 0.15, s: 0.45, ry: 0.15, expr: 'wide', look: [0, 0.6], cheek: 0.5, ear: 0.2, tag: { mode: 'full' }, pawFwd: 0.6, pawL: 0.3, pawR: 0.3 });
+  posePopo(P, { x: 0.8, y: PP[1], z: -0.2, s: 0.62, ry: -0.4, expr: 'pout', look: [-1, 0], armL: 0.3, armR: 0.3, sticker: 1, tailPuff: 0.1 });
+  [[shK, -0.42, 1.0, 0.5], [shP, 0.8, -0.2, 0.72]].forEach(([m, x, z, r]) => { m.position.set(x, PAGE_Y + 0.085, z); m.scale.setScalar(r); m.material.uniforms.uA.value = 0.5; });
+  camera.position.set(-0.05, 2.5, 9.4); camera.lookAt(-0.05, 1.75, 0.4); camera.fov = 30; camera.updateProjectionMatrix();
+  LIGHT.cam.copy(camera.position);
+  renderer.render(scene, camera);
+  og.font = `800 44px ${FONT}`; const bt = 'EP.2 · 억울한 이름 협회'; const bw = og.measureText(bt).width + 70;
+  og.fillStyle = '#f2a23c'; rr(og, W / 2 - bw / 2, 300, bw, 78, 39); og.fill(); og.fillStyle = '#fff'; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText(bt, W / 2, 341);
+  const w = 860, h = 270, x = W / 2 - w / 2, y = 430;
+  og.fillStyle = 'rgba(90,60,30,.14)'; rr(og, x + 6, y + 12, w, h, 120); og.fill();
+  og.fillStyle = '#fffaea'; rr(og, x, y, w, h, 120); og.fill(); og.lineWidth = 4; og.strokeStyle = 'rgba(214,190,150,.9)'; og.stroke();
+  og.beginPath(); og.moveTo(W / 2 - 120, y + h - 2); og.lineTo(W / 2 - 150, y + h + 52); og.lineTo(W / 2 - 60, y + h - 2); og.closePath(); og.fillStyle = '#fffaea'; og.fill();
+  og.save(); og.translate(x + 165, y - 4); og.rotate(-0.06); og.fillStyle = '#e8806a'; rr(og, -120, -36, 240, 72, 36); og.fill(); og.fillStyle = '#fff'; og.font = `800 42px ${FONT}`; og.fillText('기니피그', 0, 3); og.restore();
+  og.font = `800 76px ${FONT}`; og.fillStyle = '#6b4c2f'; og.fillText('저는 돼지도', W / 2, y + 100); og.fillStyle = '#d9572b'; og.fillText('기니도 아니에요…', W / 2, y + 190);
+}
