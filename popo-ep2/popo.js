@@ -116,9 +116,9 @@ export function posePopo(P, o) {
   const u = o.sticker ?? 0;
   P.sticker.visible = u > 0;
   if (u > 0) {
-    const end = P.tagPos.clone().add(new THREE.Vector3(-0.205, 0.0, 0.03)), start = end.clone().add(new THREE.Vector3(1.6, 1.4, 1.2));
-    P.sticker.position.lerpVectors(start, end, u); P.sticker.rotation.set(-0.32, 0, (1 - u) * 2.5 - 0.12);
-    const sc = u >= 1 ? 1 : 1.25 - 0.25 * u; P.sticker.scale.setScalar(sc);
+    const end = P.tagPos.clone().add(new THREE.Vector3(-0.18, 0, 0)).addScaledVector(new THREE.Vector3(0, Math.sin(0.32), Math.cos(0.32)), 0.008), start = end.clone().add(new THREE.Vector3(1.6, 1.4, 1.2));   // flat on the tag, inside its left half
+    P.sticker.position.lerpVectors(start, end, u); P.sticker.rotation.set(-0.32, 0, (1 - u) * 2.5 - 0.04);
+    const sc = u >= 1 ? 0.9 : 1.25 - 0.35 * u; P.sticker.scale.setScalar(sc);
   }
 }
 
