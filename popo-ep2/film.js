@@ -1,4 +1,4 @@
-// 억울한 이름 협회 2화 — 뀨뀨 「저는 돼지도 기니도 아니에요」. Plush fur 3D, 1080×1920, 24 fps.
+// 억울한 이름 협회 2화 — 룽지 「저는 돼지도 기니도 아니에요」. Plush fur 3D, 1080×1920, 24 fps.
 import * as THREE from 'three';
 import { LIGHT } from './plush.js';
 import { makePopo, posePopo, drawTag } from './popo.js';
@@ -7,7 +7,7 @@ const W = innerWidth, H = innerHeight;
 export const DUR = 23;
 const BPM = 104, BEAT = 60 / BPM;
 const FONT = 'NSR';
-await Promise.all(['800 80px NSR', '700 80px NSR', '700 80px Gaegu'].map(f => document.fonts.load(f, '뀨기니피그돼지')));
+await Promise.all(['800 80px NSR', '700 80px NSR', '700 80px Gaegu'].map(f => document.fonts.load(f, '룽지기니피그돼지')));
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H); renderer.setPixelRatio(1);
@@ -152,9 +152,9 @@ export const SUBS = [
   { t0: 2.4, t1: 4.9, text: '억울한 사연 접수합니다~\n누가 그렇게 억울해?', who: '포포' },
   { t0: 7.3, t1: 9.0, text: '저는 돼지가 아니라…\n햄스터 친구예요!', who: '기니피그' },
   { t0: 12.1, t1: 14.0, text: '돼지도 기니도 아니면…\n저는 누구죠?', who: '기니피그' },
-  { t0: 15.6, t1: 17.2, text: '오늘부터 넌 뀨뀨야!', who: '포포' },
+  { t0: 15.6, t1: 17.2, text: '오늘부터 넌 룽지야!', who: '포포' },
   { t0: 17.6, t1: 19.9, text: '억울한 이름 협회에\n온 걸 환영해!', who: '포포' },
-  { t0: 20.2, t1: 22.9, text: '다음 억울한 동물은\n누구?!', who: '뀨뀨' },
+  { t0: 20.2, t1: 22.9, text: '다음 억울한 동물은\n누구?!', who: '룽지' },
 ];
 export const EV = [];
 const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
@@ -205,7 +205,7 @@ function drawOverlay(t, kyuHead) {
     sfxText('뀨잇!', kyuHead[0] + 180, kyuHead[1] - 160, 0.05, 1.9, t, '#e0612e', 110, 0.12);
     sfxText('쾅!', W * 0.72, H * 0.6, 17.3, 17.9, t, '#d63a2a', 140, -0.1);
   }
-  if (t > 20.0) { const a = ss(pr(t, 20.0, 20.3)); og.save(); og.globalAlpha = a; og.fillStyle = '#f2a23c'; rr(og, W - 360, 70, 300, 110, 55); og.fill(); og.fillStyle = '#fff'; og.font = `800 54px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText('EP.2 뀨뀨', W - 210, 128); og.restore(); }
+  if (t > 20.0) { const a = ss(pr(t, 20.0, 20.3)); og.save(); og.globalAlpha = a; og.fillStyle = '#f2a23c'; rr(og, W - 360, 70, 300, 110, 55); og.fill(); og.fillStyle = '#fff'; og.font = `800 54px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText('EP.2 룽지', W - 210, 128); og.restore(); }
 }
 
 // ———————— shots ————————
@@ -248,7 +248,7 @@ function popoState(t) {
   crayon.visible = false;
   if (t < 5.0) { o.pitch = 0.12; o.look = [-0.5, -1]; o.armL = o.armR = 0.7; o.armFwdL = o.armFwdR = 0.9; if (t > 3.6) { o.pitch = 0; o.look = [-1, 0]; o.armR = 0.7 + 1.4 * ss(pr(t, 3.6, 3.9)); o.armFwdR = 0.4; o.expr = 'happy'; } }
   if (t >= 5.0 && t < 14.0) { o.ry = -0.5; o.look = [-1, 0]; if (t > 12.3) { o.expr = 'pout'; } }
-  if (t >= 14.0 && t < 17.0) { const u = ss(pr(t, 14.0, 14.5)); o.x = lerp(PP[0], 0.32, u); o.z = lerp(PP[2], 1.45, u); o.ry = -1.25 * u; crayon.visible = true; o.armL = lerp(0.15, 0.2, u) + 0.12 * Math.sin(t * 30) * (t > 14.6 && t < 15.6 ? 1 : 0); o.armFwdL = 1.75 * u; o.expr = t > 15.6 ? 'happy' : 'open'; o.look = [-1, 0.5]; }
+  if (t >= 14.0 && t < 17.0) { const u = ss(pr(t, 14.0, 14.5)); o.x = lerp(PP[0], 0.32, u); o.z = lerp(PP[2], 1.45, u); o.ry = -1.25 * u; crayon.visible = true; o.armR = lerp(0.15, 0.45, u) + 0.08 * Math.sin(t * 30) * (t > 14.6 && t < 15.6 ? 1 : 0); o.armFwdR = 1.15 * u; o.expr = t > 15.6 ? 'happy' : 'open'; o.look = [-1, 0.5]; }
   if (t >= 17.0) { const u = ss(pr(t, 17.0, 17.15)); o.x = PP[0]; o.ry = -0.1; o.expr = 'happy'; o.armR = t < 17.35 ? lerp(2.2, 0.9, pr(t, 17.0, 17.3)) : 0.6; o.armFwdR = t < 17.5 ? 1.2 : 0.3; if (t > 17.5) { o.armL = o.armR = 2.0 + 0.2 * Math.sin(t * 8); o.armFwdR = 0; } }
   if (t >= 20.2) { const w = Math.sin((t - 20.2) / (BEAT / 2) * Math.PI); o.armR = 2.3 + 0.35 * w; o.armL = 2.3 - 0.35 * w; o.ry = -0.1; }
   return o;
@@ -265,8 +265,9 @@ export function frame(t) {
   if (crayon.visible) {
     scene.updateMatrixWorld(true);
     const w = ko.tag?.write ?? 0, wig = (t > 14.6 && t < 15.6) ? Math.sin(t * 42) * 0.035 : 0;
-    const a = K.tag.localToWorld(new THREE.Vector3(-0.3 + 0.425 * w, wig, 0.02));
-    const b = P.arms[0].localToWorld(new THREE.Vector3(0, -0.36, 0.05));
+    const lift = ss(pr(t, 15.7, 16.0)) * 0.22;
+    const a = K.tag.localToWorld(new THREE.Vector3(-0.3 + 0.425 * w, wig + lift, 0.02 + lift * 0.6));
+    const b = P.arms[1].localToWorld(new THREE.Vector3(0.0, -0.4, 0.12));
     const d = b.clone().sub(a), L = d.length();
     crayon.position.copy(a); crayon.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); crayon.scale.set(1, L, 1);
   }

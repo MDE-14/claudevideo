@@ -1,4 +1,4 @@
-// 뀨뀨 (Kyu-kyu), a guinea pig plush: a soft cream loaf with orange patches. Root = ground between the feet.
+// 룽지 (Rungji), a guinea pig plush: a soft cream loaf with orange patches. Root = ground between the feet.
 // Also: a pink pig plush, only for the "photo" in the encyclopedia.
 import * as THREE from 'three';
 import { fur } from './plush.js';
@@ -97,7 +97,7 @@ export function drawKyuTag(K, mode, write = 1) {
     g.fillStyle = '#fffaf0'; round(g, 8, 8, 624, 240, 48); g.fill(); g.lineWidth = 10; g.strokeStyle = '#7a3a1c'; g.stroke();
     g.textAlign = 'center'; g.textBaseline = 'middle';
     if (mode === 'full') { g.fillStyle = '#3a1d10'; g.font = '800 120px NSR'; g.fillText('기니피그', 320, 136); }
-    if (mode === 'named') { const s = '뀨뀨'; g.save(); g.beginPath(); g.rect(0, 0, 160 + 340 * write, 256); g.clip(); g.fillStyle = '#e0612e'; g.font = '700 190px Gaegu'; g.lineWidth = 6; g.strokeStyle = '#e0612e'; g.strokeText(s, 320, 140); g.fillText(s, 320, 140); g.restore(); }
+    if (mode === 'named') { const s = '룽지'; g.save(); g.beginPath(); g.rect(0, 0, 160 + 340 * write, 256); g.clip(); g.fillStyle = '#e0612e'; g.font = '700 190px Gaegu'; g.lineWidth = 6; g.strokeStyle = '#e0612e'; g.strokeText(s, 320, 140); g.fillText(s, 320, 140); g.restore(); }
   }
   K.tagTex.needsUpdate = true;
 }
