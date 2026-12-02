@@ -126,8 +126,9 @@ form.rotation.x = -Math.PI / 2; form.rotation.z = 0.12; form.position.set(0.0, P
 // ———————— characters ————————
 const P = makePopo(); scene.add(P.root); drawTag(P, true);
 const K = makeKyu(); scene.add(K.root);
-const crayon = new THREE.Group(); P.arms[0].add(crayon); crayon.position.set(0, -0.42, 0.05);
-{ const b = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.5, 16), new THREE.MeshStandardMaterial({ color: 0xe0612e, roughness: 0.6 })); crayon.add(b); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.13, 16), b.material); tip.position.y = -0.31; tip.rotation.x = Math.PI; crayon.add(tip); }
+// a big crayon spanning Popo's paw → the point on Kyu's tag being written (placed every frame)
+const crayon = new THREE.Group(); scene.add(crayon);
+{ const mat = new THREE.MeshStandardMaterial({ color: 0xe0612e, roughness: 0.6 }); const b = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.88, 16), mat); b.position.y = 0.56; crayon.add(b); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.12, 16), mat); tip.position.y = 0.06; crayon.add(tip); const wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.4, 16), new THREE.MeshStandardMaterial({ color: 0xfff6e2, roughness: 0.8 })); wrap.position.y = 0.66; crayon.add(wrap); }
 const mkShadow = () => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uA: { value: 0.45 } },
   vertexShader: 'varying vec2 vU; void main(){ vU = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
   fragmentShader: 'uniform float uA; varying vec2 vU; void main(){ float d = length(vU); gl_FragColor = vec4(.25,.13,.06, uA*exp(-d*d*3.)); }' })); m.rotation.x = -Math.PI / 2; scene.add(m); return m; };
@@ -236,7 +237,7 @@ function kyuState(t) {
     o.tag = { mode: t < 9.8 ? 'full' : t < 11.2 ? 'gi' : 'empty' };
     o.expr = t > 11.6 ? 'pout' : 'open'; if (t > 12.1) { o.look = [0, 0]; o.ear = -0.2; }
   }
-  if (t >= 14.0) { o.tag = { mode: t < 14.6 ? 'empty' : 'named', write: pr(t, 14.6, 15.6) }; o.look = [0.8, 0.5]; if (t < 17.0) o.ry = 0.1; o.expr = t > 15.7 ? 'happy' : 'open'; o.pawFwd = 0.4; }
+  if (t >= 14.0) { o.tag = { mode: t < 14.6 ? 'empty' : 'named', write: pr(t, 14.6, 15.6) }; o.look = [0.8, 0.5]; if (t < 17.0) o.ry = 0.75; o.expr = t > 15.7 ? 'happy' : 'open'; o.pawFwd = 0.4; }
   if (t >= 17.0) { o.badge = back(pr(t, 17.8, 18.05), 2.4); o.expr = 'happy'; o.look = [0, 0];
     if (t > 18.0 && t < 20.2) { const ph = ((t - 18.0) / (BEAT)) % 1; const hop = Math.sin(Math.PI * clamp(ph * 1.6)); o.y = KP[1] + 0.32 * hop; o.ry = 0.25 * Math.sin((t - 18) * 6); o.sqy = 1 + 0.08 * hop; o.sqx = 1 - 0.06 * hop; o.pawL = o.pawR = 0.4 * hop; o.ear = 0.4 * hop; } }
   if (t >= 20.2) { o.y = KP[1]; o.ry = 0.1; const w = Math.sin((t - 20.2) / (BEAT / 2) * Math.PI); o.pawR = 1.6 + 0.3 * w; o.pawFwd = 0.2; o.sqx = o.sqy = 1; }
@@ -247,7 +248,7 @@ function popoState(t) {
   crayon.visible = false;
   if (t < 5.0) { o.pitch = 0.12; o.look = [-0.5, -1]; o.armL = o.armR = 0.7; o.armFwdL = o.armFwdR = 0.9; if (t > 3.6) { o.pitch = 0; o.look = [-1, 0]; o.armR = 0.7 + 1.4 * ss(pr(t, 3.6, 3.9)); o.armFwdR = 0.4; o.expr = 'happy'; } }
   if (t >= 5.0 && t < 14.0) { o.ry = -0.5; o.look = [-1, 0]; if (t > 12.3) { o.expr = 'pout'; } }
-  if (t >= 14.0 && t < 17.0) { const u = ss(pr(t, 14.0, 14.5)); o.x = lerp(PP[0], 0.3, u); o.z = lerp(PP[2], 0.95, u); o.ry = -1.15 * u; crayon.visible = true; o.armL = lerp(0.15, 0.55, u) + 0.12 * Math.sin(t * 30) * (t > 14.6 && t < 15.6 ? 1 : 0); o.armFwdL = 1.55 * u; o.expr = t > 15.6 ? 'happy' : 'open'; o.look = [-1, 0.5]; }
+  if (t >= 14.0 && t < 17.0) { const u = ss(pr(t, 14.0, 14.5)); o.x = lerp(PP[0], 0.32, u); o.z = lerp(PP[2], 1.45, u); o.ry = -1.25 * u; crayon.visible = true; o.armL = lerp(0.15, 0.2, u) + 0.12 * Math.sin(t * 30) * (t > 14.6 && t < 15.6 ? 1 : 0); o.armFwdL = 1.75 * u; o.expr = t > 15.6 ? 'happy' : 'open'; o.look = [-1, 0.5]; }
   if (t >= 17.0) { const u = ss(pr(t, 17.0, 17.15)); o.x = PP[0]; o.ry = -0.1; o.expr = 'happy'; o.armR = t < 17.35 ? lerp(2.2, 0.9, pr(t, 17.0, 17.3)) : 0.6; o.armFwdR = t < 17.5 ? 1.2 : 0.3; if (t > 17.5) { o.armL = o.armR = 2.0 + 0.2 * Math.sin(t * 8); o.armFwdR = 0; } }
   if (t >= 20.2) { const w = Math.sin((t - 20.2) / (BEAT / 2) * Math.PI); o.armR = 2.3 + 0.35 * w; o.armL = 2.3 - 0.35 * w; o.ry = -0.1; }
   return o;
@@ -261,6 +262,14 @@ export function frame(t) {
   LIGHT.cam.copy(camera.position);
   const ko = kyuState(t), po = popoState(t);
   poseKyu(K, ko); posePopo(P, po);
+  if (crayon.visible) {
+    scene.updateMatrixWorld(true);
+    const w = ko.tag?.write ?? 0, wig = (t > 14.6 && t < 15.6) ? Math.sin(t * 42) * 0.035 : 0;
+    const a = K.tag.localToWorld(new THREE.Vector3(-0.3 + 0.425 * w, wig, 0.02));
+    const b = P.arms[0].localToWorld(new THREE.Vector3(0, -0.36, 0.05));
+    const d = b.clone().sub(a), L = d.length();
+    crayon.position.copy(a); crayon.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); crayon.scale.set(1, L, 1);
+  }
   const st = t >= 17.3 ? back(pr(t, 17.3, 17.5), 2.0) : 0; const sk = Math.round(st * 10); if (sk !== stampState) { stampState = sk; drawForm(st); }
   [[shK, ko, 0.5], [shP, po, 0.72]].forEach(([m, o, r]) => { const lift = Math.max(0, o.y - KP[1]); m.position.set(o.x, PAGE_Y + 0.085, o.z); m.scale.setScalar(r * (1 + lift * 0.4)); m.material.uniforms.uA.value = 0.5 / (1 + lift * 3); });
   renderer.render(scene, camera);

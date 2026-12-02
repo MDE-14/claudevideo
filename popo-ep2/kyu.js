@@ -45,7 +45,7 @@ export function makeKyu() {
   const root = new THREE.Group(); const body = new THREE.Group(); root.add(body);
   const torso = new THREE.Group(); torso.position.y = 0.6; body.add(torso);
   const EYE = [loafPoint(-0.42, 0.22, 0.86), loafPoint(0.42, 0.22, 0.86)], NOSE = loafPoint(0, -0.02, 1);
-  torso.add(fur(loafGeo(), P_KYU, { shells: 44, len: 0.09, dens: 105, holes: [EYE[0], EYE[1], NOSE], holeR: 0.17, droop: 0.4 }));
+  torso.add(fur(loafGeo(), P_KYU, { shells: 40, len: 0.05, dens: 135, holes: [EYE[0], EYE[1], NOSE], holeR: 0.21, droop: 0.2 }));
   // petal ears
   const ears = [-1, 1].map(k => {
     const piv = new THREE.Group(); piv.position.copy(loafPoint(0.62 * k, 0.72, 0.15)); piv.rotation.z = -0.7 * k; torso.add(piv);
@@ -54,10 +54,10 @@ export function makeKyu() {
   });
   const eyes = EYE.map(p => {
     const g = new THREE.Group(); g.position.copy(p).add(new THREE.Vector3(0, 0, 0.04)); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), p.clone().normalize()); torso.add(g);
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.1, 32, 20), bead); g.add(b);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.135, 32, 20), bead); g.add(b);
     const hl = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const c1 = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 10), hl); c1.position.set(-0.032, 0.04, 0.085); b.add(c1);
-    const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 8), hl); c2.position.set(0.035, -0.03, 0.09); b.add(c2);
+    const c1 = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 10), hl); c1.position.set(-0.045, 0.055, 0.112); b.add(c1);
+    const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.02, 12, 8), hl); c2.position.set(0.05, -0.04, 0.12); b.add(c2);
     const arc = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.024, 10, 24, Math.PI), bead); arc.position.y = -0.03; g.add(arc);
     return { g, b, arc };
   });
@@ -75,7 +75,7 @@ export function makeKyu() {
   const tagCv = document.createElement('canvas'); tagCv.width = 640; tagCv.height = 256;
   const tagTex = new THREE.CanvasTexture(tagCv); tagTex.colorSpace = THREE.SRGBColorSpace; tagTex.anisotropy = 4;
   const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.32), new THREE.MeshStandardMaterial({ map: tagTex, roughness: 0.85, transparent: true }));
-  const tp = loafPoint(0, -0.42, 1, 0.14); tag.position.copy(tp); tag.rotation.x = -0.3; torso.add(tag);
+  const tp = loafPoint(0, -0.42, 1, 0.2); tag.position.copy(tp); tag.rotation.x = -0.3; torso.add(tag);
   const bit = (txt) => { const c = document.createElement('canvas'); c.width = 320; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#fffaf0'; round(g, 4, 4, 312, 248, 40); g.fill(); g.lineWidth = 8; g.strokeStyle = '#7a3a1c'; g.stroke(); g.fillStyle = '#3a1d10'; g.font = '800 120px NSR'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 160, 136); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.32), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, transparent: true, side: THREE.DoubleSide })); m.visible = false; torso.add(m); return m; };
   const torn = { gi: bit('기니'), pig: bit('피그') };
   const badgeCv = document.createElement('canvas'); badgeCv.width = 300; badgeCv.height = 300;
