@@ -181,7 +181,7 @@ export const EV = [];
 const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
 SUBS.forEach(S => { [...S.text.replace(/\n/g, '')].forEach((ch, i) => { if (ch !== ' ' && i % 2 === 0) ev(S.t0 + 0.12 + i / CPS, 'blip', { i, who: S.who }); }); ev(S.t0, 'bubble'); });
 ev(0, 'room'); ev(0.4, 'snore', { dur: 2.0 }); ev(1.0, 'hug'); ev(1.6, 'squeak'); ev(3.2, 'yawn');
-ev(8.9, 'pageturn'); ev(11.9, 'scribble'); ev(12.4, 'scribble'); ev(12.9, 'sting'); ev(15.2, 'card');
+ev(8.35, 'pageturn'); ev(11.9, 'scribble'); ev(12.4, 'scribble'); ev(12.9, 'sting'); ev(15.2, 'card');
 ev(16.8, 'snore', { dur: 2.6 }); ev(19.8, 'shh'); ev(20.6, 'badge'); ev(21.0, 'snore', { dur: 2.4 }); ev(20.0, 'ep');
 
 function bubble(S, t) {
@@ -303,10 +303,10 @@ export function frame(t) {
   LIGHT.cam.copy(camera.position);
   // the page turn 8.9–9.5
   // under the turning page: the new right page is revealed as soon as it lifts; the left page changes only once it is covered
-  const wantR = t < 8.9 ? A_R : B_R, wantL = t < 9.5 ? A_L : B_L;
+  const wantR = t < 8.35 ? A_R : B_R, wantL = t < 8.95 ? A_L : B_L;
   if (pageR.material.map !== wantR) { pageR.material.map = wantR; pageR.material.needsUpdate = true; }
   if (pageL.material.map !== wantL) { pageL.material.map = wantL; pageL.material.needsUpdate = true; }
-  turnPiv.visible = t >= 8.9 && t < 9.5; turnPiv.rotation.z = Math.PI * eio(pr(t, 8.9, 9.5));
+  turnPiv.visible = t >= 8.35 && t < 8.95; turnPiv.rotation.z = Math.PI * eio(pr(t, 8.35, 8.95));   // done before the cut, so no panda is seen in shot 4
   drawBR(pr(t, 11.9, 12.8));
   signPiv.visible = t < 19.6;   // the last shot is a quiet close two-shot: keep the badge clear of the sign text
   const ao = koalaState(t), ko = kyuState(t), po = popoState(t);
