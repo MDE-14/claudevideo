@@ -322,3 +322,26 @@ export function model(v) {
   camera.position.set(0.2, 1.8, 8.0); camera.lookAt(0, 1.35, 0); camera.fov = 30; camera.updateProjectionMatrix(); LIGHT.cam.copy(camera.position);
   renderer.render(scene, camera); og.clearRect(0, 0, W, H);
 }
+
+// EP.3 cover (same frame as EP.1/EP.2): ?test=cover
+export function cover() {
+  frame(14.0); og.clearRect(0, 0, W, H);
+  signPiv.visible = false; turnPiv.visible = false;
+  pageL.material.map = B_L; pageR.material.map = B_R; pageL.material.needsUpdate = pageR.material.needsUpdate = true; drawBR(1);
+  poseKoala(A, { x: -0.2, y: PAGE_Y + 0.05, z: 1.55, s: 0.5, ry: 0.12, expr: 'sleepy', armL: 0.35, armR: 0.35, armFwd: 0.5, pitch: 0.08, ear: -0.15, bubble: 0.9 });
+  poseKyu(K, { x: -0.95, y: PAGE_Y + 0.05, z: 0.75, s: 0.42, ry: 0.55, expr: 'wide', look: [0.8, 0], tag: { mode: 'named', write: 1 }, badge: 1 });
+  posePopo(P, { x: 0.8, y: PAGE_Y + 0.05, z: -0.1, s: 0.58, ry: -0.45, expr: 'open', look: [-1, 0], armL: 0.3, armR: 0.3, sticker: 1, tailPuff: 0.1 });
+  [[shA, -0.2, 1.55, 0.7], [shK, -0.95, 0.75, 0.48], [shP, 0.8, -0.1, 0.7]].forEach(([m, x, z, r]) => { m.visible = true; m.position.set(x, PAGE_Y + 0.085, z); m.scale.setScalar(r); m.material.uniforms.uA.value = 0.5; });
+  camera.position.set(-0.25, 2.5, 9.4); camera.lookAt(-0.25, 1.64, 0.4); camera.fov = 30; camera.updateProjectionMatrix();
+  LIGHT.cam.copy(camera.position);
+  renderer.render(scene, camera);
+  og.font = `800 44px ${FONT}`; const bt = 'EP.3 · 억울한 이름 협회'; const bw = og.measureText(bt).width + 70;
+  og.fillStyle = '#f2a23c'; rr(og, W / 2 - bw / 2, 300, bw, 78, 39); og.fill(); og.fillStyle = '#fff'; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText(bt, W / 2, 341);
+  const w = 860, h = 270, x = W / 2 - w / 2, y = 430;
+  og.fillStyle = 'rgba(90,60,30,.14)'; rr(og, x + 6, y + 12, w, h, 120); og.fill();
+  og.fillStyle = '#fffaea'; rr(og, x, y, w, h, 120); og.fill(); og.lineWidth = 4; og.strokeStyle = 'rgba(214,190,150,.9)'; og.stroke();
+  og.beginPath(); og.moveTo(W / 2 - 80, y + h - 2); og.lineTo(W / 2 - 100, y + h + 52); og.lineTo(W / 2 - 20, y + h - 2); og.closePath(); og.fillStyle = '#fffaea'; og.fill();
+  og.save(); og.translate(x + 150, y - 4); og.rotate(-0.06); og.fillStyle = COL['코알라']; rr(og, -110, -36, 220, 72, 36); og.fill(); og.fillStyle = '#fff'; og.font = `800 42px ${FONT}`; og.fillText('코알라', 0, 3); og.restore();
+  og.font = `800 76px ${FONT}`; og.fillStyle = '#6b4c2f'; og.fillText('제 영어 이름엔', W / 2, y + 100); og.fillStyle = '#d9572b'; og.fillText('곰이 있어요…', W / 2, y + 190);
+  zzz(250, 1060, 0.8, 0, 99);
+}
