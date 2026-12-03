@@ -60,6 +60,12 @@ export function makeKoala() {
   });
   // the big nose
   const nose = new THREE.Mesh(new THREE.SphereGeometry(0.15, 32, 24), noseMat); nose.scale.set(0.95, 1.25, 0.7); nose.position.copy(NOSE).add(new THREE.Vector3(0, -0.02, 0.06)); torso.add(nose);
+  // sleep bubble from the nose (grows and shrinks with each breath)
+  const bubble = new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 24), new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+    vertexShader: 'varying vec3 vN, vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+    fragmentShader: 'varying vec3 vN, vV; void main(){ float f = 1. - abs(dot(vN, vV)); vec3 c = mix(vec3(.80,.92,1.), vec3(1.), f); gl_FragColor = vec4(c, .18 + .7*pow(f, 2.)); }' }));
+  const glint = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); glint.position.set(-0.12, 0.13, 0.2); bubble.add(glint);
+  bubble.position.copy(NOSE).add(new THREE.Vector3(0.12, -0.2, 0.32)); bubble.visible = false; torso.add(bubble);
   // arms (pivot at the shoulder) and legs
   const arms = [-1, 1].map(k => {
     const piv = new THREE.Group(); piv.position.copy(koalaPoint(0.85 * k, -0.2, 0.35)); torso.add(piv);
@@ -80,7 +86,7 @@ export function makeKoala() {
   const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace; tt.anisotropy = 4;
   const earTag = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.235), new THREE.MeshStandardMaterial({ map: tt, roughness: 0.85, side: THREE.DoubleSide }));
   earTag.position.copy(koalaPoint(0.55, 0.42, 0.75, 0.11)); earTag.rotation.set(-0.15, 0.35, -0.25); torso.add(earTag);
-  return { root, body, torso, ears, eyes, nose, arms, badge, earTag };
+  return { root, body, torso, ears, eyes, nose, arms, badge, earTag, bubble };
 }
 
 // pose: x,y,z,s,ry, sqx,sqy, lean, expr: open | sleepy | sleep | wide, look, armL/armR (raise), armFwd, ear, badge (0–1), breathe (0–1)
@@ -97,6 +103,7 @@ export function poseKoala(A, o) {
   A.ears.forEach((e, i) => e.rotation.z = (i ? -0.5 : 0.5) * (1 + (o.ear ?? 0)));
   A.arms[0].rotation.z = -(o.armL ?? 0.2); A.arms[1].rotation.z = (o.armR ?? 0.2);
   A.arms.forEach(a => a.rotation.x = -(o.armFwd ?? 0));
+  const bb = o.bubble ?? 0; A.bubble.visible = bb > 0.03; A.bubble.scale.setScalar(Math.max(0.001, bb));
   A.badge.visible = (o.badge ?? 0) > 0; A.badge.scale.setScalar(Math.max(0.001, o.badge ?? 0));
 }
 

@@ -204,9 +204,10 @@ function sfxText(txt, x, y, t0, t1, t, col, sz, rot) {
 }
 function zzz(x, y, t, t0, t1) {
   if (t < t0 || t > t1) return;
-  for (let j = 0; j < 3; j++) { const u = ((t - t0) * 0.6 + j / 3) % 1; const a = Math.sin(u * Math.PI) * (1 - ss(pr(t, t1 - 0.3, t1)));
-    og.save(); og.globalAlpha = a; og.font = `800 ${46 + 30 * u}px ${FONT}`; og.textAlign = 'center'; og.lineWidth = 10; og.lineJoin = 'round'; og.strokeStyle = '#fffaea';
-    og.strokeText('z', x + 70 * u + 10 * j, y - 140 * u); og.fillStyle = '#8f99ad'; og.fillText('z', x + 70 * u + 10 * j, y - 140 * u); og.restore(); }
+  for (let j = 0; j < 3; j++) { const u = ((t - t0) * 0.55 + j / 3) % 1; const a = Math.sin(u * Math.PI) * (1 - ss(pr(t, t1 - 0.3, t1))) * ss(pr(t, t0, t0 + 0.3));
+    const sz = 70 + 60 * u, px = x + 90 * u + 20 * Math.sin(u * 6 + j), py = y - 220 * u;
+    og.save(); og.globalAlpha = a; og.translate(px, py); og.rotate(-0.2 + 0.15 * Math.sin(u * 5)); og.font = `800 ${sz}px ${FONT}`; og.textAlign = 'center'; og.lineWidth = 14; og.lineJoin = 'round'; og.strokeStyle = '#fffaea';
+    og.strokeText('Z', 0, 0); og.fillStyle = '#7d89a3'; og.fillText('Z', 0, 0); og.restore(); }
 }
 function drawOverlay(t, aHead, kHead) {
   og.clearRect(0, 0, W, H);
@@ -221,7 +222,7 @@ function drawOverlay(t, aHead, kHead) {
     og.fillStyle = '#6b4c2f'; og.font = `800 50px ${FONT}`; og.fillText("영어 이름은 '코알라 베어'", 0, -20); og.fillText('하지만 곰이 아닌 유대류예요!', 0, 62);
     og.restore();
   }
-  if (aHead) { zzz(aHead[0] + 120, aHead[1] - 40, t, 0, 2.7); zzz(aHead[0] + 120, aHead[1] - 40, t, 17.0, 19.4); zzz(aHead[0] + 120, aHead[1] - 40, t, 20.8, 23.5); }
+  if (aHead) { zzz(aHead[0] + 130, aHead[1] + 40, t, 0, 1.0); zzz(aHead[0] + 160, aHead[1] + 120, t, 16.4, 19.4); zzz(aHead[0] + 130, aHead[1] + 40, t, 20.6, 23.5); }
   if (kHead) { sfxText('뀨잇!', kHead[0] + 160, kHead[1] - 120, 1.55, 2.4, t, '#e0612e', 104, 0.12); zzz(kHead[0] + 60, kHead[1] - 20, t, 21.6, 23.5); }
   sfxText('!?', W * 0.5, H * 0.18, 12.9, 13.45, t, '#d63a2a', 190, -0.08);
   if (t > 20.0) { const a = ss(pr(t, 20.0, 20.3)); og.save(); og.globalAlpha = a; og.fillStyle = '#f2a23c'; rr(og, W - 380, 70, 320, 110, 55); og.fill(); og.fillStyle = '#fff'; og.font = `800 54px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText('EP.3 코알라', W - 220, 128); og.restore(); }
@@ -241,18 +242,27 @@ const SHOTS = [
   { t0: 19.6, t1: 23.6, cam: t => [[-0.2, 1.08, 6.3], [-0.2, 0.74, 0.6], 32] },
 ];
 
+// a doze: the head sinks slowly, then jerks back up (period ~1.6 s); returns the head drop 0–1
+function doze(t, t0, period = 1.6) { const u = ((t - t0) / period) % 1; return u < 0.8 ? ss(u / 0.8) : 1 - back((u - 0.8) / 0.2, 1.2); }
 function koalaState(t) {
   const br = 0.5 + 0.5 * Math.sin(t * 2.4);
   const o = { x: AP[0], y: AP[1], z: AP[2], s: 0.4, ry: 0, expr: 'sleepy', armL: 0.2, armR: 0.2, breathe: br };
-  if (t < 5.6) {   // hanging on the post
+  const snooze = (d, k = 1) => { o.pitch = 0.32 * d * k; o.lean = 0.07 * d * k; o.ear = -0.15 - 0.15 * d; o.bubble = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.4)); };
+  if (t < 5.6) {   // hanging on the post, fast asleep
     o.x = HANG[0]; o.y = HANG[1]; o.z = HANG[2]; o.armL = o.armR = 1.35; o.armFwd = -0.4; o.expr = 'sleep';
-    if (t > 1.0 && t < 3.0) { const j = Math.sin((t - 1.0) * 24) * (1 - pr(t, 1.0, 2.2)); o.lean = 0.05 * j; }
+    if (t < 1.0) snooze(0.4);
+    if (t > 1.0 && t < 3.0) { const j = Math.sin((t - 1.0) * 24) * (1 - pr(t, 1.0, 2.2)); o.lean = 0.05 * j; o.bubble = t < 1.05 ? 1.2 : 0; }   // the hug pops the bubble
     if (t > 3.2) { o.expr = t > 4.6 && t < 4.75 ? 'sleep' : 'sleepy'; o.look = [0, -0.5]; o.ear = -0.1; }
   }
-  if (t >= 5.6 && t < 13.3) { o.z = 1.35; o.expr = t > 9.4 ? 'open' : 'sleepy'; o.ry = 0.25; o.look = [-0.6, -0.5]; if (t > 7.7 && t < 7.9) o.expr = 'sleep'; }
+  if (t >= 5.6 && t < 13.3) { o.z = 1.35; o.expr = t > 9.4 ? 'open' : 'sleepy'; o.ry = 0.25; o.look = [-0.6, -0.5];
+    if (t > 6.6 && t < 8.6) { const d = doze(t, 6.6, 1.0); o.expr = d > 0.5 ? 'sleep' : 'sleepy'; o.pitch = 0.3 * d; } }   // dozes while Popo reads
   if (t >= 13.3 && t < 15.2) { o.expr = t < 14.2 ? 'wide' : 'sleepy'; o.look = [0, 0]; o.ear = -0.15; o.armFwd = 0.5; o.armL = o.armR = 0.4; }
-  if (t >= 15.2) { const nod = ss(pr(t, 15.4, 17.2)); o.expr = t < 16.6 ? 'sleepy' : 'sleep'; o.pitch = 0.18 * nod; o.lean = 0.05 * nod; o.ear = -0.15; o.armFwd = 0.5; o.armL = o.armR = 0.35; }
-  if (t >= 19.6) { o.expr = 'sleep'; o.pitch = 0.18; o.lean = 0.08; o.badge = back(pr(t, 20.5, 20.8), 2.4); }
+  if (t >= 15.2) {   // nods off: two big nods with a jerk back up, then gone
+    o.armFwd = 0.5; o.armL = o.armR = 0.35;
+    if (t < 17.4) { const d = doze(t, 15.3, 1.05); snooze(d, 1.2); o.expr = d > 0.45 ? 'sleep' : 'sleepy'; o.bubble = d > 0.45 ? 0.5 * d : 0; }
+    else { snooze(1, 1.25 + 0.06 * Math.sin(t * 2.4)); o.expr = 'sleep'; }
+  }
+  if (t >= 19.6) { o.expr = 'sleep'; snooze(1, 1.25 + 0.06 * Math.sin(t * 2.4)); o.badge = back(pr(t, 20.5, 20.8), 2.4); }
   return o;
 }
 function kyuState(t) {
