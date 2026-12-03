@@ -8,7 +8,7 @@ const W = innerWidth, H = innerHeight;
 export const DUR = 23.5;
 const BPM = 104, BEAT = 60 / BPM;
 const FONT = 'NSR';
-await Promise.all(['800 80px NSR', '700 80px NSR', '700 80px Gaegu'].map(f => document.fonts.load(f, '코알라룽지곰학명')));
+await Promise.all(['800 80px NSR', '700 80px NSR', '700 80px Gaegu'].map(f => document.fonts.load(f, '코알라룽지곰학명유칼')));
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H); renderer.setPixelRatio(1);
@@ -170,7 +170,7 @@ export const SUBS = [
   { t0: 9.6, t1: 11.5, text: '캥거루 친구였구나!', who: '포포' },
   { t0: 13.5, t1: 15.4, text: '근데… 제 영어 이름엔\n곰이 있어요…', who: '코알라' },
   { t0: 17.4, t1: 19.3, text: '억울해… 쿨…', who: '코알라' },
-  { t0: 20.0, t1: 23.3, text: '쉿… 회원 No.3\n환영해', who: '포포' },
+  { t0: 20.0, t1: 23.3, text: '쉿… 오늘부터 넌 유칼이야\n회원 No.3 환영해', who: '포포' },
 ];
 export const EV = [];
 const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
@@ -225,7 +225,7 @@ function drawOverlay(t, aHead, kHead) {
   if (aHead) { zzz(aHead[0] + 130, aHead[1] + 40, t, 0, 1.0); zzz(aHead[0] + 160, aHead[1] + 120, t, 16.4, 19.4); zzz(aHead[0] + 130, aHead[1] + 40, t, 20.6, 23.5); }
   if (kHead) { sfxText('뀨잇!', kHead[0] + 160, kHead[1] - 120, 1.55, 2.4, t, '#e0612e', 104, 0.12); zzz(kHead[0] + 60, kHead[1] - 20, t, 21.6, 23.5); }
   sfxText('!?', W * 0.5, H * 0.18, 12.9, 13.45, t, '#d63a2a', 190, -0.08);
-  if (t > 20.0) { const a = ss(pr(t, 20.0, 20.3)); og.save(); og.globalAlpha = a; og.fillStyle = '#f2a23c'; rr(og, W - 380, 70, 320, 110, 55); og.fill(); og.fillStyle = '#fff'; og.font = `800 54px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText('EP.3 코알라', W - 220, 128); og.restore(); }
+  if (t > 20.0) { const a = ss(pr(t, 20.0, 20.3)); og.save(); og.globalAlpha = a; og.fillStyle = '#f2a23c'; rr(og, W - 380, 70, 320, 110, 55); og.fill(); og.fillStyle = '#fff'; og.font = `800 54px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText('EP.3 유칼', W - 220, 128); og.restore(); }
 }
 
 // ———————— shots ————————
@@ -235,7 +235,7 @@ const SHOTS = [
   { t0: 0, t1: 3.0, cam: t => { const u = ss(pr(t, 0, 3)); return [L3([0.55, 1.45, 3.7], [0.45, 1.4, 3.4], u), [-0.98, 0.88, -0.92], 30]; } },
   { t0: 3.0, t1: 5.6, cam: t => [[-0.55, 1.25, 2.25], [-0.86, 1.02, -1.02], 30] },
   { t0: 5.6, t1: 9.0, cam: t => [[-1.2, 6.2, 2.4], [-1.2, 0.3, -0.15], 30] },
-  { t0: 9.0, t1: 11.7, cam: t => [[-0.2, 9.4, 1.6], [-0.2, 0.3, -0.35], 32] },
+  { t0: 9.0, t1: 11.7, cam: t => [[-0.2, 9.4, 0.9], [-0.2, 0.3, -0.6], 32] },
   { t0: 11.7, t1: 13.3, cam: t => { const u = ss(pr(t, 11.7, 13.3)); return [L3([1.12, 6.0, 0.45], [1.12, 5.6, 0.3], u), [1.12, 0.3, -0.6], 36]; } },
   { t0: 13.3, t1: 15.2, cam: t => [[-0.3, 1.12, 3.75], [-0.32, 0.8, 0.75], 30] },
   { t0: 15.2, t1: 19.6, cam: t => { const u = ss(pr(t, 15.2, 19.6)); return [L3([-0.3, 1.15, 4.1], [-0.3, 1.1, 3.75], u), [-0.32, 0.8, 0.75], 30]; } },
@@ -262,7 +262,7 @@ function koalaState(t) {
     if (t < 17.4) { const d = doze(t, 15.3, 1.05); snooze(d, 1.2); o.expr = d > 0.45 ? 'sleep' : 'sleepy'; o.bubble = d > 0.45 ? 0.5 * d : 0; }
     else { snooze(1, 1.25 + 0.06 * Math.sin(t * 2.4)); o.expr = 'sleep'; }
   }
-  if (t >= 19.6) { o.expr = 'sleep'; snooze(1, 1.25 + 0.06 * Math.sin(t * 2.4)); o.badge = back(pr(t, 20.5, 20.8), 2.4); }
+  if (t >= 19.6) { o.expr = 'sleep'; snooze(1, 0.55 + 0.06 * Math.sin(t * 2.4)); o.ry = -0.15; o.badge = back(pr(t, 20.5, 20.8), 2.4); }
   return o;
 }
 function kyuState(t) {
@@ -285,7 +285,7 @@ function popoState(t) {
   if (t >= 5.6 && t < 9.0) { o.ry = -0.8; o.pitch = 0.15; o.look = [-1, -1]; o.armL = 1.2; o.armFwdL = 0.6; o.expr = 'pout'; }
   if (t >= 9.0 && t < 11.7) { o.ry = -0.8; o.pitch = 0.1; o.look = [-1, -1]; o.armL = 1.4; o.armFwdL = 0.5; o.expr = 'happy'; }
   if (t >= 13.3 && t < 15.2) { o.ry = -0.5; o.expr = t < 14.3 ? 'open' : 'pout'; o.look = [-1, 0]; o.armL = o.armR = 0.6; o.armFwdL = o.armFwdR = 0.4; o.sqy = t < 13.6 ? 1.04 : 1; }
-  if (t >= 19.6) { const u = ss(pr(t, 19.6, 20.2)); o.x = lerp(PP[0], AP[0] + 0.72, u); o.z = lerp(PP[2], AP[2] + 0.3, u); o.ry = -1.0 * u; o.expr = 'happy';
+  if (t >= 19.6) { const u = ss(pr(t, 19.6, 20.2)); o.x = lerp(PP[0], AP[0] + 1.0, u); o.z = lerp(PP[2], AP[2] + 0.05, u); o.ry = -0.8 * u; o.expr = 'happy';
     o.armR = t > 20.2 && t < 20.9 ? 0.6 : 0.3; o.armFwdR = t > 20.2 && t < 20.9 ? 1.3 : 0.2; if (t > 21.0) { o.armL = 1.9; o.armFwdL = 1.2; } }
   return o;
 }
