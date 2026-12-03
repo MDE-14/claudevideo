@@ -52,10 +52,11 @@ export function makeKoala() {
   const hl = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const eyes = EYE.map(p => {
     const g = new THREE.Group(); g.position.copy(p).add(new THREE.Vector3(0, 0, 0.03)); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), p.clone().normalize()); torso.add(g);
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.085, 28, 18), bead); g.add(b);
-    const c1 = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 8), hl); c1.position.set(-0.028, 0.034, 0.07); b.add(c1);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.112, 28, 18), bead); g.add(b);
+    const c1 = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 8), hl); c1.position.set(-0.038, 0.046, 0.092); b.add(c1);
+    const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 6), hl); c2.position.set(0.04, -0.035, 0.098); b.add(c2);
     const arc = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.02, 10, 24, Math.PI), bead); arc.rotation.z = Math.PI; arc.position.y = 0.02; g.add(arc);
-    return { g, b, arc, c1 };
+    return { g, b, arc, c1, c2 };
   });
   // the big nose
   const nose = new THREE.Mesh(new THREE.SphereGeometry(0.15, 32, 24), noseMat); nose.scale.set(0.95, 1.25, 0.7); nose.position.copy(NOSE).add(new THREE.Vector3(0, -0.02, 0.06)); torso.add(nose);
@@ -72,7 +73,14 @@ export function makeKoala() {
   const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
   const badge = new THREE.Mesh(new THREE.CircleGeometry(0.2, 40), new THREE.MeshStandardMaterial({ map: bt, roughness: 0.6, transparent: true }));
   const bp = koalaPoint(0.28, -0.42, 1, 0.1); badge.position.copy(bp); badge.lookAt(bp.clone().multiplyScalar(3)); torso.add(badge);
-  return { root, body, torso, ears, eyes, nose, arms, badge };
+  // a toy-style fabric tag on the right ear: "KOALA BEAR" (why Rungji takes him for a teddy bear)
+  const tc = document.createElement('canvas'); tc.width = 512; tc.height = 200;
+  { const g = tc.getContext('2d'); g.fillStyle = '#fffdf6'; g.fillRect(0, 0, 512, 200); g.strokeStyle = '#d63a2a'; g.lineWidth = 14; g.strokeRect(10, 10, 492, 180);
+    g.fillStyle = '#5c4630'; g.font = '800 62px NSR'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('KOALA', 256, 70); g.fillStyle = '#d63a2a'; g.font = '800 72px NSR'; g.fillText('BEAR', 256, 140); }
+  const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace; tt.anisotropy = 4;
+  const earTag = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.235), new THREE.MeshStandardMaterial({ map: tt, roughness: 0.85, side: THREE.DoubleSide }));
+  earTag.position.copy(koalaPoint(0.55, 0.42, 0.75, 0.11)); earTag.rotation.set(-0.15, 0.35, -0.25); torso.add(earTag);
+  return { root, body, torso, ears, eyes, nose, arms, badge, earTag };
 }
 
 // pose: x,y,z,s,ry, sqx,sqy, lean, expr: open | sleepy | sleep | wide, look, armL/armR (raise), armFwd, ear, badge (0–1), breathe (0–1)
@@ -82,7 +90,7 @@ export function poseKoala(A, o) {
   A.body.rotation.z = o.lean ?? 0; A.body.rotation.x = o.pitch ?? 0;
   const ex = o.expr ?? 'open';
   A.eyes.forEach(e => {
-    e.b.visible = ex !== 'sleep'; e.arc.visible = ex === 'sleep'; e.c1.visible = ex !== 'sleepy';
+    e.b.visible = ex !== 'sleep'; e.arc.visible = ex === 'sleep'; e.c1.visible = e.c2.visible = ex !== 'sleepy';
     e.b.scale.set(ex === 'wide' ? 1.2 : 1, ex === 'sleepy' ? 0.38 : ex === 'wide' ? 1.25 : 1, 1);
     e.b.position.set((o.look?.[0] ?? 0) * 0.02, (o.look?.[1] ?? 0) * 0.02 - (ex === 'sleepy' ? 0.02 : 0), 0);
   });

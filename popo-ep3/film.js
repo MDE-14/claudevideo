@@ -1,4 +1,4 @@
-// 억울한 이름 협회 3화 — 코알라 「제 학명엔 곰이 있어요…」. Plush fur 3D, 1080×1920, 24 fps.
+// 억울한 이름 협회 3화 — 코알라 「제 영어 이름엔 곰이 있어요…」. Plush fur 3D, 1080×1920, 24 fps.
 import * as THREE from 'three';
 import { LIGHT } from './plush.js';
 import { makePopo, posePopo, drawTag, makeGiant } from './popo.js';
@@ -107,11 +107,11 @@ let underline = -1;
 function drawBR(u) {
   const k = Math.round(u * 20); if (k === underline) return; underline = k;
   const g = B_RCV.getContext('2d'); g.fillStyle = PAPER; g.fillRect(0, 0, 1100, 1500);
-  g.fillStyle = '#9a7a5a'; g.font = `800 52px ${FONT}`; g.fillText('학명', 90, 190);
-  g.fillStyle = '#2f1a10'; g.font = `italic 800 92px ${FONT}`; g.fillText('Phascolarctos', 90, 320); g.font = `italic 800 80px ${FONT}`; g.fillText('cinereus', 90, 420);
-  g.fillStyle = '#5a4030'; g.font = `800 50px ${FONT}`; g.fillText('phaskolos  = 주머니', 110, 560); g.fillText('arktos      = 곰', 110, 640); g.fillText('cinereus    = 잿빛', 110, 720);
-  g.fillStyle = '#2f1a10'; g.font = `800 64px ${FONT}`; g.fillText('→ "잿빛 주머니 곰"', 90, 840);
-  if (u > 0) { g.strokeStyle = '#d63a2a'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(400, 335); g.lineTo(400 + 300 * Math.min(1, u * 2), 335 + 4); g.stroke(); if (u > 0.5) { g.beginPath(); g.moveTo(110, 660); g.lineTo(110 + 360 * Math.min(1, (u - 0.5) * 2), 662); g.stroke(); } }
+  g.fillStyle = '#9a7a5a'; g.font = `800 52px ${FONT}`; g.fillText('영어 이름', 90, 190);
+  g.fillStyle = '#2f1a10'; g.font = `800 150px ${FONT}`; g.fillText('Koala', 90, 370); g.fillStyle = '#d63a2a'; g.fillText('bear', 560, 370);
+  if (u > 0) { g.strokeStyle = '#d63a2a'; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(560, 400); g.lineTo(560 + 330 * Math.min(1, u * 1.6), 404); g.stroke(); }
+  if (u > 0.55) { g.globalAlpha = Math.min(1, (u - 0.55) * 3); g.fillStyle = '#d63a2a'; g.font = `800 120px ${FONT}`; g.fillText('= 곰', 600, 560); g.globalAlpha = 1; }
+  g.fillStyle = '#9a7a5a'; g.font = `700 42px ${FONT}`; g.fillText('학명 Phascolarctos도', 90, 720); g.fillText('"잿빛 주머니 곰"이라는 뜻', 90, 785);
   g.fillStyle = '#fff2c4'; g.fillRect(90, 1000, 920, 220); g.strokeStyle = '#d9b75c'; g.lineWidth = 6; g.strokeRect(90, 1000, 920, 220);
   // a tiny kangaroo silhouette
   g.fillStyle = '#8a6a4a'; g.beginPath(); g.ellipse(930, 1120, 40, 55, 0.3, 0, 7); g.fill(); g.beginPath(); g.arc(960, 1050, 24, 0, 7); g.fill(); g.fillRect(950, 1010, 10, 30); g.beginPath(); g.moveTo(900, 1160); g.lineTo(840, 1190); g.lineTo(905, 1175); g.fill();
@@ -168,7 +168,7 @@ export const SUBS = [
   { t0: 3.4, t1: 5.5, text: '저… 곰 아닌데요…', who: '코알라' },
   { t0: 5.9, t1: 8.9, text: '곰이 아니면…\n어디 있지?', who: '포포' },
   { t0: 9.6, t1: 11.5, text: '캥거루 친구였구나!', who: '포포' },
-  { t0: 13.5, t1: 15.4, text: '근데… 제 학명엔\n곰이 있어요…', who: '코알라' },
+  { t0: 13.5, t1: 15.4, text: '근데… 제 영어 이름엔\n곰이 있어요…', who: '코알라' },
   { t0: 17.4, t1: 19.3, text: '억울해… 쿨…', who: '코알라' },
   { t0: 20.0, t1: 23.3, text: '쉿… 회원 No.3\n환영해', who: '포포' },
 ];
@@ -218,7 +218,7 @@ function drawOverlay(t, aHead, kHead) {
     og.fillStyle = '#fffaea'; rr(og, -w / 2, -h / 2, w, h, 60); og.fill(); og.lineWidth = 6; og.strokeStyle = '#8fc9a8'; og.stroke();
     og.fillStyle = '#8fc9a8'; rr(og, -w / 2 + 40, -h / 2 - 34, 330, 72, 36); og.fill();
     og.fillStyle = '#fff'; og.font = `800 42px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText('알고 있었나요?', -w / 2 + 205, -h / 2 + 2);
-    og.fillStyle = '#6b4c2f'; og.font = `800 50px ${FONT}`; og.fillText("코알라 학명은 '잿빛 주머니 곰'", 0, -20); og.fillText('하지만 곰이 아닌 유대류예요!', 0, 62);
+    og.fillStyle = '#6b4c2f'; og.font = `800 50px ${FONT}`; og.fillText("영어 이름은 '코알라 베어'", 0, -20); og.fillText('하지만 곰이 아닌 유대류예요!', 0, 62);
     og.restore();
   }
   if (aHead) { zzz(aHead[0] + 120, aHead[1] - 40, t, 0, 2.7); zzz(aHead[0] + 120, aHead[1] - 40, t, 17.0, 19.4); zzz(aHead[0] + 120, aHead[1] - 40, t, 20.8, 23.5); }
@@ -229,21 +229,21 @@ function drawOverlay(t, aHead, kHead) {
 
 // ———————— shots ————————
 const AP = [-0.32, PAGE_Y + 0.05, 0.75], KP = [-1.05, PAGE_Y + 0.05, 1.05], PP = [0.72, PAGE_Y + 0.05, 0.55];
-const HANG = [-0.85, 0.62, -0.98];   // koala hugging the left sign post
+const HANG = [-0.85, 0.5, -1.02];   // koala hugging the left sign post
 const SHOTS = [
-  { t0: 0, t1: 3.0, cam: t => { const u = ss(pr(t, 0, 3)); return [L3([-0.55, 1.5, 4.2], [-0.6, 1.4, 3.8], u), [-0.82, 0.95, -0.9], 30]; } },
-  { t0: 3.0, t1: 5.6, cam: t => [[-0.78, 1.42, 2.35], [-0.85, 1.12, -0.95], 30] },
+  { t0: 0, t1: 3.0, cam: t => { const u = ss(pr(t, 0, 3)); return [L3([0.55, 1.45, 3.7], [0.45, 1.4, 3.4], u), [-0.98, 0.88, -0.92], 30]; } },
+  { t0: 3.0, t1: 5.6, cam: t => [[-0.55, 1.25, 2.25], [-0.86, 1.02, -1.02], 30] },
   { t0: 5.6, t1: 9.0, cam: t => [[-1.2, 6.2, 2.4], [-1.2, 0.3, -0.15], 30] },
   { t0: 9.0, t1: 11.7, cam: t => [[-0.2, 9.4, 1.6], [-0.2, 0.3, -0.35], 32] },
-  { t0: 11.7, t1: 13.3, cam: t => { const u = ss(pr(t, 11.7, 13.3)); return [L3([1.25, 3.6, -0.05], [1.25, 3.2, -0.2], u), [1.25, 0.3, -0.7], 30]; } },
-  { t0: 13.3, t1: 15.2, cam: t => [[-0.25, 1.15, 3.6], [-0.3, 0.88, 0.75], 30] },
-  { t0: 15.2, t1: 19.6, cam: t => { const u = ss(pr(t, 15.2, 19.6)); return [L3([-0.3, 1.25, 4.4], [-0.3, 1.18, 3.9], u), [-0.32, 0.85, 0.75], 30]; } },
+  { t0: 11.7, t1: 13.3, cam: t => { const u = ss(pr(t, 11.7, 13.3)); return [L3([1.12, 6.0, 0.45], [1.12, 5.6, 0.3], u), [1.12, 0.3, -0.6], 36]; } },
+  { t0: 13.3, t1: 15.2, cam: t => [[-0.3, 1.12, 3.75], [-0.32, 0.8, 0.75], 30] },
+  { t0: 15.2, t1: 19.6, cam: t => { const u = ss(pr(t, 15.2, 19.6)); return [L3([-0.3, 1.15, 4.1], [-0.3, 1.1, 3.75], u), [-0.32, 0.8, 0.75], 30]; } },
   { t0: 19.6, t1: 23.6, cam: t => [[-0.2, 1.08, 6.3], [-0.2, 0.74, 0.6], 32] },
 ];
 
 function koalaState(t) {
   const br = 0.5 + 0.5 * Math.sin(t * 2.4);
-  const o = { x: AP[0], y: AP[1], z: AP[2], s: 0.55, ry: 0, expr: 'sleepy', armL: 0.2, armR: 0.2, breathe: br };
+  const o = { x: AP[0], y: AP[1], z: AP[2], s: 0.4, ry: 0, expr: 'sleepy', armL: 0.2, armR: 0.2, breathe: br };
   if (t < 5.6) {   // hanging on the post
     o.x = HANG[0]; o.y = HANG[1]; o.z = HANG[2]; o.armL = o.armR = 1.35; o.armFwd = -0.4; o.expr = 'sleep';
     if (t > 1.0 && t < 3.0) { const j = Math.sin((t - 1.0) * 24) * (1 - pr(t, 1.0, 2.2)); o.lean = 0.05 * j; }
@@ -258,11 +258,11 @@ function koalaState(t) {
 function kyuState(t) {
   const o = { x: KP[0], y: KP[1], z: KP[2], s: 0.45, ry: 0.4, expr: 'open', tag: { mode: 'named', write: 1 }, badge: 1 };
   if (t < 3.0) {   // runs to the post and hugs the "teddy bear"
-    const u = ss(pr(t, 0.2, 0.9)); o.x = lerp(-0.2, HANG[0] + 0.02, u); o.z = lerp(0.6, HANG[2] + 0.5, u); o.ry = lerp(-0.6, 0, u);
+    const u = ss(pr(t, 0.2, 0.9)); o.x = lerp(-0.4, -1.22, u); o.z = lerp(0.2, -0.72, u); o.ry = lerp(-0.8, 2.3, u);
     o.y = KP[1] + Math.sin(Math.PI * pr(t, 0.9, 1.15)) * 0.25; o.expr = t > 0.9 ? 'happy' : 'wide';
     if (t > 1.0) { o.pawL = o.pawR = 1.5; o.pawFwd = 1.2; o.cheek = 0.3; }
   }
-  if (t >= 3.0 && t < 5.6) { o.x = HANG[0] + 0.02; o.z = HANG[2] + 0.5; o.ry = 0; o.expr = 'wide'; o.look = [0, 1]; o.pawL = o.pawR = 0.6; o.pawFwd = 0.6; }
+  if (t >= 3.0 && t < 5.6) { o.x = -1.22; o.z = -0.72; o.ry = 2.3; o.expr = 'wide'; o.look = [0, 1]; o.pawL = o.pawR = 0.9; o.pawFwd = 1.0; }
   if (t >= 5.6 && t < 13.3) { o.z = 1.5; o.look = [0.6, -0.4]; }
   if (t >= 13.3 && t < 19.6) { o.expr = t < 14.3 ? 'wide' : 'open'; o.ry = 0.6; o.look = [1, 0]; }
   if (t >= 19.6) { o.x = AP[0] - 0.58; o.z = AP[2] + 0.45; o.ry = 0.6; o.expr = t > 21.4 ? 'sleep' : 'happy'; o.lean = t > 21.4 ? -0.12 : 0; }
@@ -271,6 +271,7 @@ function kyuState(t) {
 function popoState(t) {
   const o = { x: PP[0], y: PP[1], z: PP[2], s: 0.62, ry: -0.35, expr: 'open', armL: 0.15, armR: 0.15, sticker: 1, tailPuff: 0.1 };
   if (t >= 5.6 && t < 13.3) { o.z = 1.3; }
+  if (t >= 11.7 && t < 13.3) { o.x = 0.15; }   // keep his tail out of the page close-up
   if (t >= 5.6 && t < 9.0) { o.ry = -0.8; o.pitch = 0.15; o.look = [-1, -1]; o.armL = 1.2; o.armFwdL = 0.6; o.expr = 'pout'; }
   if (t >= 9.0 && t < 11.7) { o.ry = -0.8; o.pitch = 0.1; o.look = [-1, -1]; o.armL = 1.4; o.armFwdL = 0.5; o.expr = 'happy'; }
   if (t >= 13.3 && t < 15.2) { o.ry = -0.5; o.expr = t < 14.3 ? 'open' : 'pout'; o.look = [-1, 0]; o.armL = o.armR = 0.6; o.armFwdL = o.armFwdR = 0.4; o.sqy = t < 13.6 ? 1.04 : 1; }
