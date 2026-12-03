@@ -124,8 +124,13 @@ const pageL = new THREE.Mesh(pageGeo(-1), new THREE.MeshStandardMaterial({ map: 
 book.add(pageL, pageR);
 // a page turning over (right → left), textured with the new left page on its back
 const turnPiv = new THREE.Group(); turnPiv.position.set(0, PAGE_Y + 0.08, 0); book.add(turnPiv);
-const turnMesh = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD * 2), [0].map(() => new THREE.MeshStandardMaterial({ map: A_R, roughness: 0.92, side: THREE.DoubleSide }))[0]);
-turnMesh.rotation.x = -Math.PI / 2; turnMesh.position.x = BW / 2; turnPiv.add(turnMesh); turnPiv.visible = false;
+// front = the old right page (A_R), back = the new left page (B_L, mirrored so it reads correctly once turned over)
+const B_L_back = B_L.clone(); B_L_back.wrapS = THREE.RepeatWrapping; B_L_back.repeat.x = -1; B_L_back.offset.x = 1; B_L_back.needsUpdate = true;
+const turnGeo = new THREE.PlaneGeometry(BW, BD * 2, 24, 1);
+{ const p = turnGeo.attributes.position; for (let i = 0; i < p.count; i++) { const u = (p.getX(i) + BW / 2) / BW; p.setZ(i, 0.05 * Math.sin(Math.PI * u)); } turnGeo.computeVertexNormals(); }   // a soft bow, like real paper
+const turnFront = new THREE.Mesh(turnGeo, new THREE.MeshStandardMaterial({ map: A_R, roughness: 0.92, side: THREE.FrontSide }));
+const turnBack = new THREE.Mesh(turnGeo, new THREE.MeshStandardMaterial({ map: B_L_back, roughness: 0.92, side: THREE.BackSide }));
+[turnFront, turnBack].forEach(m => { m.rotation.x = -Math.PI / 2; m.position.x = BW / 2; turnPiv.add(m); }); turnPiv.visible = false;
 
 // club sign (from EP.2)
 const signPiv = new THREE.Group(); signPiv.position.set(0, PAGE_Y + 0.07, -1.25); book.add(signPiv);
@@ -297,9 +302,11 @@ export function frame(t) {
   camera.position.set(...cp); camera.lookAt(...ct); camera.fov = fov; camera.updateProjectionMatrix();
   LIGHT.cam.copy(camera.position);
   // the page turn 8.9–9.5
-  const want = t < 9.2 ? 'A' : 'B';
-  if (want !== spread) { spread = want; pageL.material.map = want === 'A' ? A_L : B_L; pageR.material.map = want === 'A' ? A_R : B_R; pageL.material.needsUpdate = pageR.material.needsUpdate = true; }
-  turnPiv.visible = t > 8.9 && t < 9.5; turnPiv.rotation.z = Math.PI * eio(pr(t, 8.9, 9.5));
+  // under the turning page: the new right page is revealed as soon as it lifts; the left page changes only once it is covered
+  const wantR = t < 8.9 ? A_R : B_R, wantL = t < 9.5 ? A_L : B_L;
+  if (pageR.material.map !== wantR) { pageR.material.map = wantR; pageR.material.needsUpdate = true; }
+  if (pageL.material.map !== wantL) { pageL.material.map = wantL; pageL.material.needsUpdate = true; }
+  turnPiv.visible = t >= 8.9 && t < 9.5; turnPiv.rotation.z = Math.PI * eio(pr(t, 8.9, 9.5));
   drawBR(pr(t, 11.9, 12.8));
   signPiv.visible = t < 19.6;   // the last shot is a quiet close two-shot: keep the badge clear of the sign text
   const ao = koalaState(t), ko = kyuState(t), po = popoState(t);
