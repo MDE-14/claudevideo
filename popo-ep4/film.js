@@ -163,8 +163,11 @@ ev(20.6, 'snore', { dur: 2.8 }); ev(20.5, 'ep');
 function bubble(S, t) {
   const a = ss(pr(t, S.t0, S.t0 + 0.18)) * (1 - ss(pr(t, S.t1 - 0.15, S.t1)));
   const sc = 0.85 + 0.15 * back(pr(t, S.t0, S.t0 + 0.28), 2.4);
-  const lines = S.text.split('\n'); const sz = 66, lh = sz * 1.32;
-  const bw = 940, bh = 110 + lines.length * lh, cx = W / 2, cy = S.top ? 330 : 1590;
+  const lines = S.text.split('\n'); const bw = 940;
+  // fit: every line must sit inside the bubble with side padding
+  og.font = `800 66px ${FONT}`; const widest = Math.max(...lines.map(l => og.measureText(l).width));
+  const sz = Math.min(66, Math.floor(66 * (bw - 150) / widest)), lh = sz * 1.32;
+  const bh = 110 + lines.length * lh, cx = W / 2, cy = S.top ? 330 : 1590;
   og.save(); og.globalAlpha = a; og.translate(cx, cy); og.scale(sc, sc);
   og.fillStyle = 'rgba(90,60,30,.18)'; rr(og, -bw / 2 + 6, -bh / 2 + 12, bw, bh, bh * 0.48); og.fill();
   og.fillStyle = '#fffaea'; rr(og, -bw / 2, -bh / 2, bw, bh, bh * 0.48); og.fill(); og.lineWidth = 4; og.strokeStyle = 'rgba(214,190,150,.9)'; og.stroke();
@@ -220,7 +223,7 @@ function glide(a, b, u, sag, wob) { const e = ss(u); return [lerp(a[0], b[0], e)
 
 // ———————— shots ————————
 const SHOTS = [
-  { t0: 0, t1: 3.0, cam: t => { const q = flyPos(t), u = ss(pr(t, 1.6, 3.0)); const follow = [q[0] - 1.0, q[1] + 1.25, q[2] + 3.6]; return [L3(follow, [-0.4, 1.45, 5.0], u), L3(q, [-0.45, 1.15, 0.8], u), 34]; } },
+  { t0: 0, t1: 3.0, cam: t => { const q = flyPos(t), u = ss(pr(t, 1.6, 3.0)); const follow = [q[0] - 1.6, q[1] + 1.0, q[2] + 3.4]; return [L3(follow, [-0.4, 1.45, 5.0], u), L3(q, [-0.45, 1.15, 0.8], u), 34]; } },
   { t0: 3.0, t1: 5.3, cam: t => [[-0.4, 1.45, 5.0], [-0.45, 1.15, 0.8], 30] },
   { t0: 5.3, t1: 7.5, cam: t => [[-0.9, 1.35, 5.4], [-0.8, 1.0, 0.85], 30] },
   { t0: 7.5, t1: 10.5, cam: t => { const u = ss(pr(t, 7.5, 10.5)); return [L3([-0.42, 1.8, 4.7], [-0.42, 1.78, 4.3], u), [-0.45, 1.35, 0.8], 30]; } },
@@ -252,7 +255,7 @@ function popoState(t) {
   if (t < 3.0) { const u = pr(t, 0, 3.0); o.ry = lerp(-0.1, -0.9, u); o.look = [-1, lerp(-1, 0.3, u)]; o.expr = 'open'; }
   if (t >= 3.0 && t < 10.5) { o.ry = -0.8; o.look = [-1, 0]; o.expr = t > 7.7 ? 'pout' : 'open'; }
   if (t >= 10.5 && t < 14.0) { o.z = 1.3; o.ry = -0.9; }
-  if (t >= 14.0 && t < 17.5) { const u = ss(pr(t, 14.0, 14.5)); o.x = lerp(PP[0], 0.25, u); o.ry = -0.9 * u; o.expr = t > 14.6 ? 'happy' : 'open'; o.armL = lerp(0.15, 1.6, back(pr(t, 15.8, 16.2), 1.8)); o.armFwdL = 0.6; }
+  if (t >= 14.0 && t < 17.5) { const u = ss(pr(t, 14.0, 14.5)); o.x = lerp(PP[0], 0.5, u); o.ry = -0.9 * u; o.expr = t > 14.6 ? 'happy' : 'open'; o.armL = lerp(0.15, 1.6, back(pr(t, 15.8, 16.2), 1.8)); o.armFwdL = 0.6; }
   if (t >= 17.5) { o.ry = -0.15; o.expr = 'happy'; o.look = [0, -1]; if (t > 19.6) { o.armL = o.armR = 2.1 + 0.2 * Math.sin(t * 8); } }
   if (t >= 19.6 && t < 19.9) { const k = Math.exp(-(t - 19.6) * 10); o.sqy = 1 - 0.08 * k; o.sqx = 1 + 0.05 * k; }
   return o;
