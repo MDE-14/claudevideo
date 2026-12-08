@@ -41,7 +41,7 @@ function photo(build, camPos, look, sky) {
   renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
   return cv;
 }
-const PH_SQ = photo(() => { const g = makeSquirrelPhoto(); g.rotation.y = 0.5; return g; }, [0.6, 2.2, 7.2], [0, 1.6, 0], [0x6f8f5a, 0xcfe2c2, 0x5d6e3a]);
+const PH_SQ = photo(() => { const g = makeSquirrelPhoto(); g.rotation.y = -1.25; return g; }, [0.4, 1.1, 9.5], [0, 2.3, 0], [0x6f8f5a, 0xcfe2c2, 0x5d6e3a]);
 
 // ———————— the room ————————
 const scene = new THREE.Scene();
@@ -146,9 +146,9 @@ const toScreen = v => { const p = v.clone().project(camera); return [(p.x * 0.5 
 const CPS = 16;
 const COL = { '포포': '#f2a23c', '룽지': '#e8806a', '유칼': '#8f99ad', '날다람쥐': '#a8774e', '슈웅': '#a8774e' };
 export const SUBS = [
-  { t0: 0.3, t1: 2.4, text: '제가 날아볼게요!', who: '날다람쥐', top: true },
-  { t0: 3.1, t1: 4.9, text: '뀨…?', who: '룽지', top: true },
-  { t0: 5.6, t1: 7.3, text: '쿨…', who: '유칼' },
+  { t0: 0.2, t1: 2.6, text: '보세요! 저 날고 있어요~!', who: '날다람쥐' },
+  { t0: 3.3, t1: 5.1, text: '쿨…', who: '유칼' },
+  { t0: 5.4, t1: 7.4, text: '뀨… 그건 떨어진 거 아니야?', who: '룽지' },
   { t0: 7.7, t1: 10.4, text: '이름은 날다람쥐인데…\n날지는 못해요…', who: '날다람쥐' },
   { t0: 14.2, t1: 17.4, text: '날지는 못해도 슈웅~ 잘 미끄러지네!\n오늘부터 넌 슈웅!', who: '포포' },
   { t0: 18.2, t1: 20.3, text: '해냈다!', who: '슈웅', top: true },
@@ -157,8 +157,7 @@ export const SUBS = [
 export const EV = [];
 const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
 SUBS.forEach(S => { [...S.text.replace(/\n/g, '')].forEach((ch, i) => { if (ch !== ' ' && i % 2 === 0) ev(S.t0 + 0.12 + i / CPS, 'blip', { i, who: S.who }); }); ev(S.t0, 'bubble'); });
-ev(0, 'room'); ev(0, 'snore', { dur: 2.5 }); ev(2.45, 'jump'); ev(2.6, 'glide', { dur: 2.4 }); ev(5.0, 'flop'); ev(5.05, 'squeak');
-ev(5.3, 'snore', { dur: 2.2 }); ev(10.4, 'card'); ev(17.6, 'badge'); ev(17.9, 'jump'); ev(18.0, 'glide', { dur: 1.6 }); ev(19.6, 'land'); ev(19.9, 'cheer');
+ev(0, 'room'); ev(0, 'glide', { dur: 3.0 }); ev(3.0, 'flop'); ev(3.3, 'snore', { dur: 2.0 }); ev(5.4, 'squeak'); ev(10.4, 'card'); ev(17.6, 'badge'); ev(17.9, 'jump'); ev(18.0, 'glide', { dur: 1.6 }); ev(19.6, 'land'); ev(19.9, 'cheer');
 ev(20.6, 'snore', { dur: 2.8 }); ev(20.5, 'ep');
 
 function bubble(S, t) {
@@ -204,9 +203,9 @@ function drawOverlay(t, aHead, kHead, qHead) {
     og.fillStyle = '#6b4c2f'; og.font = `800 50px ${FONT}`; og.fillText('날다람쥐는 날갯짓을 못 하지만', 0, -20); og.fillText('비막으로 수십 m를 미끄러져요!', 0, 62);
     og.restore();
   }
-  if (aHead) { zzz(aHead[0] + 150, aHead[1] + 60, t, 0, 2.5); zzz(aHead[0] + 150, aHead[1] + 60, t, 5.3, 7.5); zzz(aHead[0] + 120, aHead[1] + 60, t, 20.6, 23.5); }
-  if (qHead) { sfxText('슈우웅~', qHead[0] - 40, qHead[1] - 140, 2.7, 4.6, t, '#a8774e', 96, -0.12); sfxText('폭!', qHead[0] + 140, qHead[1] - 90, 5.0, 5.6, t, '#d9572b', 120, 0.1); sfxText('슈우웅~!', qHead[0] - 40, qHead[1] - 160, 18.1, 19.5, t, '#a8774e', 104, -0.1); }
-  if (kHead) sfxText('?', kHead[0] + 120, kHead[1] - 130, 3.1, 4.9, t, '#e0612e', 130, 0.1);
+  if (aHead) { zzz(aHead[0] + 170, aHead[1] + 60, t, 3.3, 7.5); zzz(aHead[0] + 120, aHead[1] + 60, t, 20.6, 23.5); }
+  if (qHead) { sfxText('슈우웅~', W * 0.68, H * 0.5, 0.15, 2.8, t, '#a8774e', 110, -0.12); sfxText('폭!', qHead[0] + 150, qHead[1] - 100, 3.0, 3.6, t, '#d9572b', 120, 0.1); sfxText('슈우웅~!', qHead[0] - 40, qHead[1] - 160, 18.1, 19.5, t, '#a8774e', 104, -0.1); }
+  if (kHead) sfxText('?', kHead[0] + 120, kHead[1] - 130, 5.4, 7.3, t, '#e0612e', 130, 0.1);
   if (t > 20.5) { const a = ss(pr(t, 20.5, 20.8)); og.save(); og.globalAlpha = a; og.fillStyle = '#f2a23c'; rr(og, W - 380, 70, 320, 110, 55); og.fill(); og.fillStyle = '#fff'; og.font = `800 54px ${FONT}`; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText('EP.4 슈웅', W - 220, 128); og.restore(); }
 }
 
@@ -221,9 +220,9 @@ function glide(a, b, u, sag, wob) { const e = ss(u); return [lerp(a[0], b[0], e)
 
 // ———————— shots ————————
 const SHOTS = [
-  { t0: 0, t1: 2.5, cam: t => { const u = ss(pr(t, 0, 2.5)); return [L3([1.5, 2.9, 3.0], [1.45, 2.95, 2.7], u), [0.5, 3.2, -1.25], 34]; } },
-  { t0: 2.5, t1: 5.0, cam: t => [[0.0, 2.3, 6.0], [-0.05, 1.9, -0.1], 38] },
-  { t0: 5.0, t1: 7.5, cam: t => [[-0.4, 1.45, 5.7], [-0.45, 1.12, 0.8], 30] },
+  { t0: 0, t1: 3.0, cam: t => { const q = flyPos(t), u = ss(pr(t, 1.6, 3.0)); const follow = [q[0] - 1.0, q[1] + 1.25, q[2] + 3.6]; return [L3(follow, [-0.4, 1.45, 5.0], u), L3(q, [-0.45, 1.15, 0.8], u), 34]; } },
+  { t0: 3.0, t1: 5.3, cam: t => [[-0.4, 1.45, 5.0], [-0.45, 1.15, 0.8], 30] },
+  { t0: 5.3, t1: 7.5, cam: t => [[-0.9, 1.35, 5.4], [-0.8, 1.0, 0.85], 30] },
   { t0: 7.5, t1: 10.5, cam: t => { const u = ss(pr(t, 7.5, 10.5)); return [L3([-0.42, 1.8, 4.7], [-0.42, 1.78, 4.3], u), [-0.45, 1.35, 0.8], 30]; } },
   { t0: 10.5, t1: 14.0, cam: t => [[-1.2, 6.2, 2.4], [-1.2, 0.3, -0.15], 30] },
   { t0: 14.0, t1: 17.5, cam: t => [[-0.1, 1.6, 7.0], [-0.08, 1.18, 0.8], 32] },
@@ -235,14 +234,14 @@ function doze(t) { return 0.5 + 0.5 * Math.sin(t * 2.4); }
 function koalaState(t) {
   const br = doze(t);
   const o = { x: AP[0], y: AP[1], z: AP[2], s: A_S, ry: 0.1, expr: 'sleep', armL: 0.35, armR: 0.35, armFwd: 0.5, breathe: br, pitch: 0.12, ear: -0.2, nameTag: true, badge: 1, bubble: 0.4 + 0.5 * br };
-  if (t >= 5.0 && t < 5.6) { const k = Math.exp(-(t - 5.0) * 8) * Math.cos((t - 5.0) * 30); o.sqy = 1 - 0.12 * k; o.sqx = 1 + 0.08 * k; o.bubble = 1.3 * (1 - pr(t, 5.0, 5.6)) + 0.5; }
+  if (t >= 3.0 && t < 3.6) { const k = Math.exp(-(t - 3.0) * 8) * Math.cos((t - 3.0) * 30); o.sqy = 1 - 0.12 * k; o.sqx = 1 + 0.08 * k; o.bubble = 1.3 * (1 - pr(t, 3.0, 3.6)) + 0.5; }
   if (t >= 10.5 && t < 14.0) o.z = 1.4;
   return o;
 }
 function kyuState(t) {
   const o = { x: KP[0], y: KP[1], z: KP[2], s: 0.45, ry: 0.5, expr: 'open', tag: { mode: 'named', write: 1 }, badge: 1, look: [0.6, -1] };
-  if (t >= 2.5 && t < 5.0) { const u = pr(t, 2.5, 5.0); o.ry = lerp(0.2, 0.9, u); o.look = [lerp(0.5, -0.3, u), lerp(-1.5, 0.5, u)]; o.expr = 'wide'; }
-  if (t >= 5.0 && t < 7.5) { o.expr = 'wide'; o.look = [1, -0.3]; }
+  if (t < 3.0) { const u = pr(t, 0, 3.0); o.ry = lerp(0.2, 0.9, u); o.look = [lerp(0.5, -0.3, u), lerp(-1.5, 0.5, u)]; o.expr = 'wide'; }
+  if (t >= 3.0 && t < 7.5) { o.expr = t > 5.4 ? 'open' : 'wide'; o.look = [1, -0.6]; o.ry = 0.7; }
   if (t >= 10.5 && t < 14.0) o.z = 1.55;
   if (t >= 17.5 && t < 20.5) { const u = pr(t, 18.0, 19.6); o.ry = lerp(0.3, 1.1, u); o.look = [lerp(0.5, 1, u), lerp(-1.5, -0.5, u)]; o.expr = t > 19.6 ? 'happy' : 'wide'; if (t > 19.7) { const h = Math.sin(Math.PI * (((t - 19.7) / 0.4) % 1)); o.y = KP[1] + 0.12 * h; } }
   if (t >= 20.5) { o.expr = 'happy'; o.ry = 0.35; o.look = [0, 0]; }
@@ -250,29 +249,27 @@ function kyuState(t) {
 }
 function popoState(t) {
   const o = { x: PP[0], y: PP[1], z: PP[2], s: 0.62, ry: -0.35, expr: 'open', armL: 0.15, armR: 0.15, sticker: 1, tailPuff: 0.1 };
-  if (t < 2.5) { o.ry = -0.2; o.pitch = -0.1; o.look = [0, -1]; }
-  if (t >= 2.5 && t < 5.0) { const u = pr(t, 2.5, 5.0); o.ry = lerp(-0.1, -0.9, u); o.look = [-1, lerp(-1, 0.3, u)]; o.expr = 'open'; }
-  if (t >= 5.0 && t < 10.5) { o.ry = -0.8; o.look = [-1, 0]; o.expr = t > 7.7 ? 'pout' : 'open'; }
+  if (t < 3.0) { const u = pr(t, 0, 3.0); o.ry = lerp(-0.1, -0.9, u); o.look = [-1, lerp(-1, 0.3, u)]; o.expr = 'open'; }
+  if (t >= 3.0 && t < 10.5) { o.ry = -0.8; o.look = [-1, 0]; o.expr = t > 7.7 ? 'pout' : 'open'; }
   if (t >= 10.5 && t < 14.0) { o.z = 1.3; o.ry = -0.9; }
   if (t >= 14.0 && t < 17.5) { const u = ss(pr(t, 14.0, 14.5)); o.x = lerp(PP[0], 0.25, u); o.ry = -0.9 * u; o.expr = t > 14.6 ? 'happy' : 'open'; o.armL = lerp(0.15, 1.6, back(pr(t, 15.8, 16.2), 1.8)); o.armFwdL = 0.6; }
   if (t >= 17.5) { o.ry = -0.15; o.expr = 'happy'; o.look = [0, -1]; if (t > 19.6) { o.armL = o.armR = 2.1 + 0.2 * Math.sin(t * 8); } }
   if (t >= 19.6 && t < 19.9) { const k = Math.exp(-(t - 19.6) * 10); o.sqy = 1 - 0.08 * k; o.sqx = 1 + 0.05 * k; }
   return o;
 }
+const FLY0 = [1.7, 3.1, -1.6];
+function flyPos(t) { return glide(FLY0, A_HEAD(), pr(t, 0, 3.0), 0.2, 0.1); }
 function squirrelState(t) {
   const o = { x: SIGN_TOP[0], y: SIGN_TOP[1], z: SIGN_TOP[2], s: Q_S, ry: 0, expr: 'open', spread: 0, tail: 0 };
   const AH = A_HEAD();
-  if (t < 2.5) {   // proud on top of the sign, then a crouch
-    o.ry = -0.2; o.expr = t > 0.3 ? 'happy' : 'open'; const c = ss(pr(t, 1.9, 2.4)); o.sqy = 1 - 0.18 * c; o.sqx = 1 + 0.12 * c; o.tail = 0.3 * Math.sin(t * 6);
+  if (t < 3.0) {   // already in the air: arms and legs spread wide, a wobbly slide down … onto Yukal's head
+    const p = flyPos(t); o.x = p[0]; o.y = p[1]; o.z = p[2];
+    o.ry = Math.atan2(AH[0] - FLY0[0], AH[2] - FLY0[2]) + 0.25; o.pitch = 0.62; o.roll = 0.15 * Math.sin(t * 6); o.spread = 1; o.tail = 0.9;
+    o.expr = t < 1.8 ? 'happy' : 'wide';
   }
-  if (t >= 2.5 && t < 5.0) {   // the "flight": spreads out, but just slides down … onto Yukal's head
-    const u = pr(t, 2.5, 5.0); const p = glide(SIGN_TOP, AH, u, 0.15, 0.12); o.x = p[0]; o.y = p[1] + 0.1 * Math.sin(Math.PI * Math.min(1, u * 6)); o.z = p[2];
-    o.ry = Math.atan2(AH[0] - SIGN_TOP[0], AH[2] - SIGN_TOP[2]); o.pitch = lerp(0.3, 1.15, ss(pr(t, 2.5, 2.9))); o.roll = 0.12 * Math.sin(t * 7);
-    o.spread = ss(pr(t, 2.5, 2.85)); o.expr = u < 0.35 ? 'happy' : 'wide'; o.tail = 0.9;
-  }
-  if (t >= 5.0) { o.x = AH[0]; o.y = AH[1]; o.z = AH[2] + 0.02; o.ry = 0.15; o.pitch = 0.9; o.spread = 0.9; o.expr = 'wide'; o.tail = 0.5; }   // flopped flat on the koala's head
-  if (t >= 5.0 && t < 5.4) { const k = Math.exp(-(t - 5.0) * 9) * Math.cos((t - 5.0) * 28); o.sqy = 1 - 0.25 * k; o.sqx = 1 + 0.15 * k; }
-  if (t >= 7.5 && t < 10.5) { o.expr = 'pout'; o.look = [0, 0.6]; o.ear = -0.3; o.pitch = 0.75; }
+  if (t >= 3.0) { o.x = AH[0]; o.y = AH[1]; o.z = AH[2] + 0.02; o.ry = 0.15; o.pitch = 0.42; o.spread = 0.9; o.expr = 'wide'; o.tail = 0.5; }   // flopped flat on the koala's head
+  if (t >= 3.0 && t < 3.4) { const k = Math.exp(-(t - 3.0) * 9) * Math.cos((t - 3.0) * 28); o.sqy = 1 - 0.25 * k; o.sqx = 1 + 0.15 * k; }
+  if (t >= 7.5 && t < 10.5) { o.expr = 'pout'; o.look = [0, 0.6]; o.ear = -0.3; o.pitch = 0.4; }
   if (t >= 10.5 && t < 14.0) o.z = 1.42;
   if (t >= 14.0 && t < 17.5) { o.pitch = 0.45; o.spread = 0.5; o.expr = t > 15.6 ? 'happy' : 'open'; o.look = [1, 0]; o.ry = 0.5; o.ear = t > 15.6 ? 0.3 : 0; o.badge = back(pr(t, 17.0, 17.3), 2.4); }
   if (t >= 17.5 && t < 18.0) { o.x = SIGN_TOP[0]; o.y = SIGN_TOP[1]; o.z = SIGN_TOP[2]; o.ry = -0.2; o.pitch = 0; o.spread = 0; o.expr = 'happy'; o.badge = 1; const c = ss(pr(t, 17.6, 17.95)); o.sqy = 1 - 0.2 * c; }
@@ -292,8 +289,8 @@ export function frame(t) {
   LIGHT.cam.copy(camera.position);
   const ao = koalaState(t), ko = kyuState(t), po = popoState(t), qo = squirrelState(t);
   // the squirrel and Popo move together when he sits on Popo's head
-  if (t >= 19.6) { const PH = [po.x, po.y + (1.42 + 1.02) * 0.62 * (po.sqy ?? 1) - 0.04, po.z]; qo.x = PH[0]; qo.y = PH[1]; qo.z = PH[2]; }
-  if (t >= 5.0 && t < 17.5) { qo.x = ao.x; qo.y = ao.y + (1.36 + 0.98) * A_S * (ao.sqy ?? 1) - 0.04; qo.z = ao.z - 0.05; }
+  if (t >= 19.6) { const PH = [po.x, po.y + (1.42 + 1.02) * 0.62 * (po.sqy ?? 1) - 0.06 - 0.25 * Q_S, po.z]; qo.x = PH[0]; qo.y = PH[1]; qo.z = PH[2]; }
+  if (t >= 3.0 && t < 17.5) { qo.x = ao.x; qo.y = ao.y + (1.36 + 0.98) * A_S * (ao.sqy ?? 1) - 0.06 - 0.82 * Q_S; qo.z = ao.z - 0.05; }
   poseKoala(A, ao); poseKyu(K, ko); posePopo(P, po); poseSquirrel(Q, qo);
   { const away = t >= 10.5 && t < 14.0; [A.root, K.root, P.root, Q.root, shA, shK, shP].forEach(m => m.visible = !away); signPiv.visible = !(t >= 20.5); }   // the page close-up shows only the book; the last shot drops the sign
   [[shA, ao, 0.6], [shK, ko, 0.5], [shP, po, 0.72]].forEach(([m, o, r]) => { const lift = Math.max(0, o.y - PAGE_Y - 0.05); m.position.set(o.x, PAGE_Y + 0.085, o.z); m.scale.setScalar(r * (1 + lift * 0.4)); m.material.uniforms.uA.value = 0.5 / (1 + lift * 3); });
