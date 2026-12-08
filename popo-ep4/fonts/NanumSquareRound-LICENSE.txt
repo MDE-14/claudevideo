@@ -1,0 +1,1 @@
+NanumSquareRound (Naver), SIL Open Font License 1.1 — via npm @kfonts/nanum-square-round 0.2.0
