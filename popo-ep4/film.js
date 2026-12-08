@@ -309,3 +309,27 @@ export function model(v) {
   camera.fov = 30; camera.updateProjectionMatrix(); LIGHT.cam.copy(camera.position);
   renderer.render(scene, camera); og.clearRect(0, 0, W, H);
 }
+
+// EP.4 cover (same frame as EP.1–3): ?test=cover
+export function cover() {
+  frame(4.2); og.clearRect(0, 0, W, H);
+  signPiv.visible = false;
+  const ao = { x: -0.2, y: PAGE_Y + 0.05, z: 1.4, s: 0.5, ry: 0.1, expr: 'sleep', armL: 0.35, armR: 0.35, armFwd: 0.5, pitch: 0.1, ear: -0.2, nameTag: true, badge: 1, bubble: 0.8 };
+  poseKoala(A, ao);
+  poseSquirrel(Q, { x: ao.x, y: ao.y + (1.36 + 0.98) * 0.5 - 0.07 - 0.82 * 0.36 + 0.05, z: ao.z + 0.12, s: 0.36, ry: 0.1, pitch: 0.62, spread: 0.95, expr: 'wide', look: [0, 0.4], tail: 0.5, badge: 1 });
+  poseKyu(K, { x: -1.05, y: PAGE_Y + 0.05, z: 0.6, s: 0.42, ry: 0.55, expr: 'open', look: [0.8, -0.8], tag: { mode: 'named', write: 1 }, badge: 1 });
+  posePopo(P, { x: 0.85, y: PAGE_Y + 0.05, z: -0.1, s: 0.58, ry: -0.45, expr: 'happy', armL: 0.3, armR: 0.3, sticker: 1, tailPuff: 0.1 });
+  [[shA, -0.2, 1.4, 0.7], [shK, -1.05, 0.6, 0.48], [shP, 0.85, -0.1, 0.7]].forEach(([m, x, z, r]) => { m.visible = true; m.position.set(x, PAGE_Y + 0.085, z); m.scale.setScalar(r); m.material.uniforms.uA.value = 0.5; });
+  shQ.visible = false;
+  camera.position.set(-0.25, 2.6, 9.4); camera.lookAt(-0.25, 1.78, 0.4); camera.fov = 30; camera.updateProjectionMatrix();
+  LIGHT.cam.copy(camera.position);
+  renderer.render(scene, camera);
+  og.font = `800 44px ${FONT}`; const bt = 'EP.4 · 억울한 이름 협회'; const bw = og.measureText(bt).width + 70;
+  og.fillStyle = '#f2a23c'; rr(og, W / 2 - bw / 2, 300, bw, 78, 39); og.fill(); og.fillStyle = '#fff'; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText(bt, W / 2, 341);
+  const w = 860, h = 270, x = W / 2 - w / 2, y = 430;
+  og.fillStyle = 'rgba(90,60,30,.14)'; rr(og, x + 6, y + 12, w, h, 120); og.fill();
+  og.fillStyle = '#fffaea'; rr(og, x, y, w, h, 120); og.fill(); og.lineWidth = 4; og.strokeStyle = 'rgba(214,190,150,.9)'; og.stroke();
+  og.beginPath(); og.moveTo(W / 2 - 80, y + h - 2); og.lineTo(W / 2 - 100, y + h + 52); og.lineTo(W / 2 - 20, y + h - 2); og.closePath(); og.fillStyle = '#fffaea'; og.fill();
+  og.save(); og.translate(x + 165, y - 4); og.rotate(-0.06); og.fillStyle = COL['날다람쥐']; rr(og, -125, -36, 250, 72, 36); og.fill(); og.fillStyle = '#fff'; og.font = `800 42px ${FONT}`; og.fillText('날다람쥐', 0, 3); og.restore();
+  og.font = `800 76px ${FONT}`; og.fillStyle = '#6b4c2f'; og.fillText('이름은 날다람쥐인데', W / 2, y + 100); og.fillStyle = '#d9572b'; og.fillText('날지는 못해요', W / 2, y + 190);
+}
