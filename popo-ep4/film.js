@@ -223,7 +223,7 @@ function glide(a, b, u, sag, wob) { const e = ss(u); return [lerp(a[0], b[0], e)
 
 // ———————— shots ————————
 const SHOTS = [
-  { t0: 0, t1: 3.0, cam: t => { const q = flyPos(t), u = ss(pr(t, 1.6, 3.0)); const follow = [q[0] - 1.6, q[1] + 1.0, q[2] + 3.4]; return [L3(follow, [-0.4, 1.45, 5.0], u), L3(q, [-0.45, 1.15, 0.8], u), 34]; } },
+  { t0: 0, t1: 3.0, cam: t => { const q = flyPos(t), u = ss(pr(t, 1.6, 3.0)); const follow = [q[0] - 2.1, q[1] + 1.5, q[2] + 3.3]; return [L3(follow, [-0.4, 1.45, 5.0], u), L3(q, [-0.45, 1.15, 0.8], u), 34]; } },
   { t0: 3.0, t1: 5.3, cam: t => [[-0.4, 1.45, 5.0], [-0.45, 1.15, 0.8], 30] },
   { t0: 5.3, t1: 7.5, cam: t => [[-0.9, 1.35, 5.4], [-0.8, 1.0, 0.85], 30] },
   { t0: 7.5, t1: 10.5, cam: t => { const u = ss(pr(t, 7.5, 10.5)); return [L3([-0.42, 1.8, 4.7], [-0.42, 1.78, 4.3], u), [-0.45, 1.35, 0.8], 30]; } },
@@ -260,7 +260,7 @@ function popoState(t) {
   if (t >= 19.6 && t < 19.9) { const k = Math.exp(-(t - 19.6) * 10); o.sqy = 1 - 0.08 * k; o.sqx = 1 + 0.05 * k; }
   return o;
 }
-const FLY0 = [1.7, 3.1, -1.6];
+const FLY0 = [1.9, 3.0, -0.55];   // starts in front of the club sign, so the path never crosses it
 function flyPos(t) { return glide(FLY0, A_HEAD(), pr(t, 0, 3.0), 0.2, 0.1); }
 function squirrelState(t) {
   const o = { x: SIGN_TOP[0], y: SIGN_TOP[1], z: SIGN_TOP[2], s: Q_S, ry: 0, expr: 'open', spread: 0, tail: 0 };
