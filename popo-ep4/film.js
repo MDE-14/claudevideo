@@ -316,12 +316,12 @@ export function cover() {
   signPiv.visible = false;
   const ao = { x: -0.2, y: PAGE_Y + 0.05, z: 1.4, s: 0.5, ry: 0.1, expr: 'sleep', armL: 0.35, armR: 0.35, armFwd: 0.5, pitch: 0.1, ear: -0.2, nameTag: true, badge: 1, bubble: 0.8 };
   poseKoala(A, ao);
-  poseSquirrel(Q, { x: ao.x, y: ao.y + (1.36 + 0.98) * 0.5 - 0.07 - 0.82 * 0.36 + 0.05, z: ao.z + 0.12, s: 0.36, ry: 0.1, pitch: 0.62, spread: 0.95, expr: 'wide', look: [0, 0.4], tail: 0.5, badge: 1 });
+  poseSquirrel(Q, { x: ao.x, y: ao.y + (1.36 + 0.98) * 0.5 - 0.07 - 0.82 * 0.5 + 0.06, z: ao.z + 0.15, s: 0.5, ry: 0.05, pitch: 0.6, spread: 1, expr: 'wide', look: [0, 0.4], tail: 0.5, badge: 1 });
   poseKyu(K, { x: -1.05, y: PAGE_Y + 0.05, z: 0.6, s: 0.42, ry: 0.55, expr: 'open', look: [0.8, -0.8], tag: { mode: 'named', write: 1 }, badge: 1 });
   posePopo(P, { x: 0.85, y: PAGE_Y + 0.05, z: -0.1, s: 0.58, ry: -0.45, expr: 'happy', armL: 0.3, armR: 0.3, sticker: 1, tailPuff: 0.1 });
   [[shA, -0.2, 1.4, 0.7], [shK, -1.05, 0.6, 0.48], [shP, 0.85, -0.1, 0.7]].forEach(([m, x, z, r]) => { m.visible = true; m.position.set(x, PAGE_Y + 0.085, z); m.scale.setScalar(r); m.material.uniforms.uA.value = 0.5; });
   shQ.visible = false;
-  camera.position.set(-0.25, 2.6, 9.4); camera.lookAt(-0.25, 1.78, 0.4); camera.fov = 30; camera.updateProjectionMatrix();
+  camera.position.set(-0.22, 2.75, 7.6); camera.lookAt(-0.22, 2.02, 0.6); camera.fov = 30; camera.updateProjectionMatrix();
   LIGHT.cam.copy(camera.position);
   renderer.render(scene, camera);
   og.font = `800 44px ${FONT}`; const bt = 'EP.4 · 억울한 이름 협회'; const bw = og.measureText(bt).width + 70;
