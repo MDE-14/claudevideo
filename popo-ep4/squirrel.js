@@ -88,7 +88,7 @@ export function poseSquirrel(Q, o) {
   Q.torso.rotation.set(o.pitch ?? 0, 0, o.roll ?? 0);
   const sp = o.spread ?? 0;
   Q.memPiv.scale.set(0.55 + 1.35 * sp, 1, 0.75 + 0.8 * sp); Q.memPiv.position.y = -0.18 - 0.1 * (1 - sp);
-  Q.paws.forEach(({ m, kx, kz }) => m.position.set(kx * (0.62 + 1.25 * sp), lerp(kz > 0 ? -0.55 : -0.92, -0.25, sp), lerp(kz > 0 ? 0.72 : 0.42, kz * 1.0 + 0.1, sp)));
+  Q.paws.forEach(({ m, kx, kz }) => m.position.set(kx * (0.62 + 0.7 * sp), lerp(kz > 0 ? -0.55 : -0.92, -0.2, sp), lerp(kz > 0 ? 0.72 : 0.42, kz * 0.62 + 0.08, sp)));   // paws sit on the membrane's corners
   Q.tailPiv.rotation.x = -1.0 + (o.tail ?? 0);
   const ex = o.expr ?? 'open';
   Q.eyes.forEach(e => { e.b.visible = ex !== 'happy'; e.arc.visible = ex === 'happy'; e.b.scale.set(ex === 'wide' ? 1.1 : 1, (ex === 'pout' ? 0.72 : ex === 'wide' ? 1.2 : 1.08), 0.7); e.b.position.set((o.look?.[0] ?? 0) * 0.02, (o.look?.[1] ?? 0) * 0.02, 0); });
