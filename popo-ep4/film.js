@@ -152,7 +152,7 @@ export const SUBS = [
   { t0: 7.7, t1: 10.4, text: '이름은 날다람쥐인데…\n날지는 못해요…', who: '날다람쥐' },
   { t0: 14.2, t1: 17.4, text: '날지는 못해도 슈웅~ 잘 미끄러지네!\n오늘부터 넌 슈웅!', who: '포포' },
   { t0: 18.2, t1: 20.3, text: '해냈다!', who: '슈웅', top: true },
-  { t0: 20.6, t1: 23.4, text: '다음 억울한 동물은\n누구?!', who: '슈웅' },
+  { t0: 20.6, t1: 23.4, text: '여기 자리 좋네요~', who: '슈웅' },
 ];
 export const EV = [];
 const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
